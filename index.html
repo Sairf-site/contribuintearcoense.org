@@ -68,6 +68,7 @@ header.band{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .linha li .perg{min-height:32px;padding:0 10px;font-size:13px}
 .morador{margin:12px 0 0;font-size:15px}.morador b{font-size:17px;font-variant-numeric:tabular-nums}.morador span{opacity:.8;font-size:13px}
 .em-frase{margin:0 0 18px;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--laranja) 12%,var(--bg));font-size:16.5px;line-height:1.5}
+.canais li{display:block!important}.canais li b{display:block}.canais li span{display:block;color:var(--soft);font-size:13.5px;margin:2px 0 6px}
 .dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .prefeito{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--laranja);border-radius:10px;max-width:760px}
 .prefeito h2{font:600 16px Inter,sans-serif;margin:0 0 4px}
@@ -333,12 +334,12 @@ function prefeito(){
   const ap=v.filter(p=>ult(p)[1].startsWith('Aprovada')),sem=ap.filter(p=>ult(p)[2][1]===0).length;
   const dias=v.map(p=>(Date.parse(pri(p)[0])-Date.parse(p.data))/864e5).sort((a,b)=>a-b),m=dias.length?(dias.length%2?dias[(dias.length-1)/2]:(dias[dias.length/2-1]+dias[dias.length/2])/2):0;
   const nf=x=>x.toLocaleString('pt-BR');
-  $('#pl-nums').innerHTML=`<p class="pl-linha"><b>${nf(ex.length)}</b> projetos enviados desde a posse · <b>${ap.length} de ${v.length}</b> votados foram aprovados · <b>${sem}</b> sem nenhum voto contra · <b>${nf(m)} dias</b> é o tempo típico até a votação.${ex.length-v.length?` ${ex.length-v.length} ainda sem votação.`:''} <span class="pl-perg">A Câmara fiscaliza ou carimba?</span> <a href="#propostas" id="pl-ver">Ver todos</a></p>`;
+  $('#pl-nums').innerHTML=`<p class="pl-linha"><b>${nf(ex.length)}</b> projetos enviados desde a posse · <b>${ap.length} de ${v.length}</b> votados foram aprovados · <b>${sem}</b> sem nenhum voto contra · <b>${nf(m)} dias</b> é o tempo típico até a votação.${ex.length-v.length?` ${ex.length-v.length} ainda sem votação.`:''} <span class="pl-perg">A Câmara fiscaliza ou carimba?</span> <a href="#propostas" id="pl-ver">Ver todos</a> · <a href="#linha-prefeitura" id="ir-pref">Cobrar a Prefeitura</a></p>`;
   AL=PR.propostas.filter(p=>String(p.data)>='2025-01-01').filter(p=>!(p.sigla!=='PLS'&&PR.propostas.some(q=>q.sigla==='PLS'&&q.numero===p.numero&&q.ano===p.ano&&q.origem.includes('Prefeitura'))))
     .map(p=>[p,alerta(p.sigla,p.ementa,p.origem.includes('Prefeitura'))]).filter(x=>x[1]).sort((a,b)=>String(b[0].data).localeCompare(String(a[0].data)));
   LI=([p,a])=>{const u=vot[p.url]?ult(p):null;
     const msg=`⚠ ${a}: ${POPLONGO[p.sigla]?POPLONGO[p.sigla].split(' (')[0].replace('Lei proposta pelo prefeito','Lei do prefeito'):'Projeto do prefeito'} nº ${p.numero}/${p.ano} — ${frase(p.ementa).slice(0,140)}${p.ementa.length>140?'…':''} ${u?`A Câmara ${u[1].startsWith('Aprovada')?'aprovou':'rejeitou'} por ${u[2][0]} a ${u[2][1]}. Veja como cada vereador votou: ${SITE}#sessao-${u[3]}`:`Ainda não foi votado. Acompanhe: ${SITE}`}`;
-    return `<li><a href="${esc(p.url)}">${esc(POP[p.sigla]||p.sigla)} ${esc(p.numero)}/${esc(p.ano)}</a> — ${esc(frase(p.ementa).slice(0,90))}${p.ementa.length>90?'…':''} · ${u?`<b>${esc(u[1].startsWith('Aprovada')?'aprovado':'rejeitado')} ${u[2][0]} a ${u[2][1]}</b>`:'<b>ainda sem votação</b>'}${zap(msg,'mini')}<a class="perg mini" href="${esc(mailto(Object.values(CONTATO).join(','),`${POP[p.sigla]||p.sigla} ${p.numero}/${p.ano}: pergunta de um morador de Arcos`,`Senhores vereadores e senhoras vereadoras,\n\nSobre o projeto do prefeito ${p.tipo} nº ${p.numero}/${p.ano} — ${frase(p.ementa)}\n${u?`A Câmara ${u[1].startsWith('Aprovada')?'aprovou':'rejeitou'} por ${u[2][0]} a ${u[2][1]} em ${dm(u[0])}/${u[0].slice(0,4)}.`:'O projeto ainda não foi votado.'}\n\nGostaria de entender a posição de cada um e o impacto disso para o contribuinte.`+ASSIN))}">✉ Cobrar os 9</a></li>`};
+    return `<li><a href="${esc(p.url)}">${esc(POP[p.sigla]||p.sigla)} ${esc(p.numero)}/${esc(p.ano)}</a> — ${esc(frase(p.ementa).slice(0,90))}${p.ementa.length>90?'…':''} · ${u?`<b>${esc(u[1].startsWith('Aprovada')?'aprovado':'rejeitado')} ${u[2][0]} a ${u[2][1]}</b>`:'<b>ainda sem votação</b>'}${zap(msg,'mini')}<a class="perg mini" href="${esc(mailto(Object.values(CONTATO).join(','),`${POP[p.sigla]||p.sigla} ${p.numero}/${p.ano}: pergunta de um morador de Arcos`,`Senhores vereadores e senhoras vereadoras,\n\nSobre o projeto do prefeito ${p.tipo} nº ${p.numero}/${p.ano} — ${frase(p.ementa)}\n${u?`A Câmara ${u[1].startsWith('Aprovada')?'aprovou':'rejeitou'} por ${u[2][0]} a ${u[2][1]} em ${dm(u[0])}/${u[0].slice(0,4)}.`:'O projeto ainda não foi votado.'}\n\nGostaria de entender a posição de cada um e o impacto disso para o contribuinte.`+ASSIN))}">✉ Cobrar os 9</a><a class="perg mini" href="${esc(mailto(PREF_OUV.email,`Pedido de informação: ${p.tipo} nº ${p.numero}/${p.ano}`,`À Ouvidoria da Prefeitura de Arcos,\n\nCom base na Lei de Acesso à Informação (Lei 12.527/2011), peço informações sobre o projeto ${p.tipo} nº ${p.numero}/${p.ano} — ${frase(p.ementa)}\n\n1. Qual o custo total para os cofres do município?\n2. De onde sai o dinheiro e o que deixa de ser feito por causa dele?\n3. Qual a justificativa e quais os resultados esperados?\n\nPeço o número de protocolo desta manifestação.`+ASSIN))}">✉ Perguntar à Prefeitura</a></li>`};
   const cont={};AL.forEach(([,a])=>cont[a]=(cont[a]||0)+1);
   $('#pl-alertas').innerHTML=AL.length?`<div class="alertas"><p class="sel-tit"><b>⚠ Conta pro contribuinte</b> <span class="muted">· nossa opinião · toque num selo para ver os pedidos · <button type="button" class="linkbtn" data-regra>ver a regra</button></span></p>
     <div class="selos" role="group" aria-label="Filtrar por selo">${ALERTA.filter(([n])=>cont[n]).map(([n])=>`<button type="button" class="alerta selo-btn" data-selo="${esc(n)}" aria-pressed="false">⚠ ${esc(n)} <b>${cont[n]}</b></button>`).join('')}</div>
@@ -411,6 +412,20 @@ const OUVIDORIA='https://www.arcos.mg.leg.br/ouvidoria/ouvidoria_cma';
 const ASSIN='\n\nAguardo sua resposta.\n\nNome:\nBairro:\n\n(Dados oficiais consultados em contribuintearcoense.com.br, a partir do SAPL da Câmara.)';
 const mailto=(para,assunto,corpo)=>`mailto:${para}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
 const perg=(n,assunto,corpo,rot)=>CONTATO[n]?`<a class="perg" href="${esc(mailto(CONTATO[n],assunto,corpo))}">✉ ${esc(rot||'Perguntar a '+n)}</a>`:'';
+// Linha direta com a Prefeitura: canais oficiais do portal arcos.mg.gov.br (páginas Contato, SIC físico e Fale com o Prefeito, consultadas em 03/12/2026)
+const PREF_OUV={online:'https://webapp1-arcos.cidade360.cloud/opnet',email:'ouvidoria@arcos.mg.gov.br',tel:'(37) 3352-2583',telLink:'+553733522583',end:'Praça Floriano Peixoto, 130, Centro (Poupa Tempo)',hora:'das 8h às 18h',prefeito:'https://arcos.mg.gov.br/fale-com-o-prefeito',geral:'(37) 3359-7900',geralLink:'+553733597900'};
+function linhaPrefeitura(){
+  const corpo=`À Ouvidoria da Prefeitura de Arcos,\n\nSou morador(a) de Arcos e gostaria de registrar / perguntar:\n\n[escreva aqui a sua reclamação, denúncia, sugestão ou pergunta]\n\nPeço o número de protocolo desta manifestação.`+ASSIN;
+  return `<div class="card linha" id="linha-prefeitura"><h3>Linha direta com a Prefeitura</h3><p class="small muted" style="margin:6px 0 10px">Canais oficiais da Prefeitura de Arcos. Guarde sempre o número do protocolo.</p>
+  <ul class="canais">
+   <li><b>Ouvidoria pela internet</b><span>Registre sua manifestação e acompanhe pelo número de protocolo.</span><a class="perg" href="${PREF_OUV.online}" target="_blank" rel="noopener">Abrir a Ouvidoria</a></li>
+   <li><b>Pedido de informação (e-SIC)</b><span>Pela Lei de Acesso à Informação, a Prefeitura tem 20 dias para responder, prorrogáveis por mais 10. Use para pedir contratos, gastos e documentos.</span><a class="perg" href="${PREF_OUV.online}" target="_blank" rel="noopener">Pedir informação</a></li>
+   <li><b>E-mail da Ouvidoria</b><span>${PREF_OUV.email}</span><a class="perg" href="${esc(mailto(PREF_OUV.email,'Manifestação de um morador de Arcos',corpo))}">✉ Escrever</a></li>
+   <li><b>Telefone e atendimento presencial da Ouvidoria</b><span><a href="tel:${PREF_OUV.telLink}">${PREF_OUV.tel}</a> · ${PREF_OUV.end}, ${PREF_OUV.hora}.</span></li>
+   <li><b>Fale com o Prefeito</b><span>Formulário no site da Prefeitura.</span><a class="perg" href="${PREF_OUV.prefeito}" target="_blank" rel="noopener">Abrir formulário</a></li>
+  </ul>
+  <p class="small" style="margin:10px 0 0">Telefone geral da Prefeitura: <a href="tel:${PREF_OUV.geralLink}">${PREF_OUV.geral}</a>, Rua Getúlio Vargas, 228, Centro. Pela Lei 13.460/2017, a Ouvidoria tem 30 dias para responder, prorrogáveis por mais 30.</p></div>`;
+}
 function linhaDireta(){
   return `<div class="card linha" id="linha-direta"><h3>Linha direta com os vereadores</h3><p class="small muted" style="margin:6px 0 10px">Canais oficiais da Câmara. O botão abre o seu e-mail com a mensagem começada; você completa e envia.</p>
   <ul>${D.vereadores.map(n=>`<li><span>${esc(trat(n))}</span>${perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e gostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN,'Escrever')}</li>`).join('')}</ul>
@@ -454,6 +469,7 @@ function render(){
   </section><aside>
     ${prox&&prox.id!==s.id?`<div class="card"><p class="muted small" style="margin:0">Próxima reunião</p><h3 style="margin-top:4px"><a href="#sessao-${prox.id}">${dLonga(prox.data)}</a></h3><p class="small muted" style="margin:6px 0 0">${prox.itens.length} matérias na pauta</p><ol>${prox.itens.slice(0,5).map(i=>`<li>${esc(curto(i))} <span class="muted">— ${esc(i.ementa.slice(0,90))}${i.ementa.length>90?'…':''}</span></li>`).join('')}</ol></div>`:''}
     ${linhaDireta()}
+    ${linhaPrefeitura()}
     <div class="card"><h3>Como ler</h3><p class="small" style="margin:8px 0 0">Os votos vêm do painel eletrônico registrado no SAPL. Matérias “só lidas” não são votadas. Votações divididas aparecem primeiro na tabela. O “português claro” segue frases fixas para cada tipo de assunto, iguais para todos os autores; o texto oficial está sempre ao lado.</p></div>
     <div class="card dic"><h3>Dicionário do contribuinte</h3><dl>
       <dt>Requerimento</dt><dd>Pedido formal de um vereador à Prefeitura: uma obra, um conserto ou uma informação.</dd>
@@ -625,7 +641,7 @@ $('#main').addEventListener('click',e=>{
   const a=e.target.closest('[data-aut]');if(a){fAut=a.dataset.aut;renderPropostas();scrollTo({top:0});return}
   const b=e.target.closest('[data-abre]');if(b){e.preventDefault();const d=document.querySelector(`details.grupo[data-g="${b.dataset.abre}"]`);d.open=true;d.scrollIntoView({behavior:'smooth'})}
 });
-document.addEventListener('click',e=>{if(e.target.id==='ir-linha'){e.preventDefault();if(!location.hash.startsWith('#sessao')&&location.hash&&!location.hash.startsWith('#vereador')){location.hash='';}setTimeout(()=>$('#linha-direta')?.scrollIntoView({behavior:'smooth'}),80);return}
+document.addEventListener('click',e=>{if(e.target.id==='ir-linha'||e.target.id==='ir-pref'){const alvo=e.target.id==='ir-pref'?'#linha-prefeitura':'#linha-direta';e.preventDefault();if(!location.hash.startsWith('#sessao')&&location.hash&&!location.hash.startsWith('#vereador')){location.hash='';}setTimeout(()=>$(alvo)?.scrollIntoView({behavior:'smooth'}),80);return}
   if(e.target.id==='pl-ver'){fAut='o:Prefeitura';fAno='';fBusca='';fSelo='';}
   if(e.target.closest('[data-regra]')){const r=$('.regra-txt');r.hidden=!r.hidden;}
   const b=e.target.closest('[data-selo]');if(b){const on=b.getAttribute('aria-pressed')!=='true';

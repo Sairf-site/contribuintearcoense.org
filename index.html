@@ -147,6 +147,11 @@ footer .fontes summary{cursor:pointer;font-weight:600;color:var(--ink);margin-bo
 .btn.tel{width:100%;justify-content:center;font-size:16px;font-weight:700;background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .mais-fim{padding-top:20px!important;padding-bottom:4px!important}
 .sub-lista>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.conheca{padding-top:6px!important;padding-bottom:10px!important}.conheca h2{font:600 18px Inter,sans-serif;margin:0}
+.c9{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+.v9{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--line);border-top:4px solid var(--marinho);border-radius:10px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column}
+.v9 h3{font:600 18px Spectral,Georgia,serif;margin:0}.v9-nome{margin:2px 0 0;font-size:13px}.v9-part{margin:2px 0 6px;font-size:13px;color:var(--soft)}
+.v9-num{margin:0 0 8px;font-size:13.5px;line-height:1.5}.v9-ver{margin-top:auto;justify-content:center;font-size:14px}
 .dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .prefeito{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--laranja);border-radius:10px;max-width:760px}
 .prefeito h2{font:600 16px Inter,sans-serif;margin:0 0 4px}
@@ -352,6 +357,11 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
     <a class="zap" id="zap-geral" target="_blank" rel="noopener" href="https://wa.me/?text=Quem%20fiscaliza%20a%20Prefeitura%3F%20E%20quem%20fiscaliza%20a%20C%C3%A2mara%3F%20Veja%20presen%C3%A7a%2C%20votos%20e%20gastos%20de%20cada%20vereador%20de%20Arcos%2C%20com%20dados%20oficiais%3A%20https%3A%2F%2Fcontribuintearcoense.com.br%2F">Mandar no WhatsApp</a>
   </div>
 </div></div>
+<section class="band conheca" id="conheca" aria-labelledby="c9-tit"><div class="wrap">
+  <h2 id="c9-tit">Conheça os 9 vereadores</h2>
+  <p class="small muted" style="margin:2px 0 10px">Mesmo formato para todos, em ordem alfabética. Role para o lado. Nome e partido: sistema oficial da Câmara (SAPL) e página de contato da Câmara.</p>
+  <div class="c9" id="c9" role="list"></div>
+</div></section>
 <nav class="vistas band" aria-label="Seções"><a href="#semana" id="v-semana">Esta semana</a><a href="#propostas" id="v-prop">Quem propõe o quê</a><a href="#ruas" id="v-ruas">Minha rua</a></nav>
 <div class="filtro-bar" id="filtro-ver"><label class="filtro-linha" for="ver">Destacar um vereador <select id="ver"><option value="">Todos</option></select></label></div>
 <nav class="semanas" id="semanas" aria-label="Sessões"></nav>
@@ -628,12 +638,24 @@ function linhaDireta(){
   <details class="sub-lista"><summary>E-mail de cada gabinete</summary><p class="small muted" style="margin:4px 0">Abre o seu e-mail com a mensagem começada.</p>
   <ul>${D.vereadores.map(n=>`<li><span>${esc(trat(n))}</span>${perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e gostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN,'E-mail')}</li>`).join('')}</ul></details></div>`;
 }
+// Nome completo e partido: SAPL (parlamentares e filiações) conferido com a página Contato da Câmara em 03/12/2026
+const VER9={Carlos:['Carlos David Borges','PL'],Didier:['Alex Gracieres Ribeiro','Solidariedade'],Genorinho:['José Agenor da Silva','Podemos'],Jaiane:['Jaiane Fátima Soares','Republicanos'],'Joãozinho':['João Paulo Ferreira','PSD'],'Kátia':['Kátia Mateus de Moura Sousa','PL'],Leslie:['Leslie Mariana Silva Costa','Agir'],Orlando:['Orlando Martins Ferreira','Avante'],Queijinho:['Hernane Honório Dias','Avante']};
+function conheca(){
+  const ss=D.sessoes.filter(x=>x.realizada&&x.presenca_registrada&&x.data>='2025-01-01');
+  $('#c9').innerHTML=D.vereadores.map(n=>{const v=VER9[n]||[n,''],pres=ss.filter(x=>x.presentes.includes(n)).length,props=PR?PR.propostas.filter(p=>p.vereadores.includes(n)&&String(p.data)>='2025-01-01').length:null;
+    return `<div class="v9" role="listitem"><h3>${esc(n)}</h3><p class="v9-nome">${esc(v[0])}</p><p class="v9-part">${esc(FEM.has(n)?'Vereadora':'Vereador')} · ${esc(v[1])}</p>
+     <p class="v9-num">Presença: <b>${pres} de ${ss.length}</b>${props!==null?`<br>Propostas: <b>${props}</b>`:''}</p>
+     <a class="btn v9-ver" href="#vereador=${encodeURIComponent(n)}" data-v9="${esc(n)}">Ver o boletim</a></div>`}).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-v9]');if(!a)return;e.preventDefault();ver=a.dataset.v9;$('#ver').value=ver;try{localStorage.setItem('ver',ver)}catch(_){}
+  const real=D.sessoes.filter(x=>x.realizada).sort((a,b)=>b.data.localeCompare(a.data)||b.id-a.id);const h='#sessao-'+real[0].id;if(location.hash!==h)history.pushState(null,'',h);render();setTimeout(()=>($('.boletim')||$('.vistas')).scrollIntoView({behavior:'smooth',block:'center'}),60)});
 function boletim(n){
   const ss=D.sessoes.filter(x=>x.realizada&&x.presenca_registrada&&x.data>='2025-01-01'),pres=ss.filter(x=>x.presentes.includes(n)).length;
   const props=PR?PR.propostas.filter(p=>p.vereadores.includes(n)&&String(p.data)>='2025-01-01').length:null;
   const di=DIARIAS.find(d=>d[0]===n),dv=di?di[1]+di[2]:null;
   const txt=`${n}, na Câmara de Arcos desde a posse: presente em ${pres} de ${ss.length} reuniões${props!==null?`, ${props} propostas`:''}${dv!==null?`, ${brl.format(dv)} em diárias`:''}.`;
-  return `<div class="boletim"><p><b>Boletim:</b> ${esc(txt)}</p>${zap(`${txt} Veja como vota e o que propõe: ${SITE}#vereador=${encodeURIComponent(n)}`,'','Mandar o boletim')}${mais(`<a class="perg" href="tel:+553733513422">📞 Ligar para a Câmara</a>`+perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e vi os dados oficiais do seu mandato: ${txt.replace(n+', na Câmara de Arcos desde a posse: ','desde a posse, ')}\n\nGostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN)+imgBtn('vereador',`data-n="${esc(n)}"`))}</div>`;
+  const vv=VER9[n];
+  return `<div class="boletim"><p><b>Boletim:</b> ${esc(txt)}${vv?`<br><span class="small muted">${esc(vv[0])} · ${esc(vv[1])}</span>`:''}</p>${zap(`${txt} Veja como vota e o que propõe: ${SITE}#vereador=${encodeURIComponent(n)}`,'','Mandar o boletim')}${mais(`<a class="perg" href="tel:+553733513422">📞 Ligar para a Câmara</a>`+perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e vi os dados oficiais do seu mandato: ${txt.replace(n+', na Câmara de Arcos desde a posse: ','desde a posse, ')}\n\nGostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN)+imgBtn('vereador',`data-n="${esc(n)}"`))}</div>`;
 }
 function seqUnanime(s){
   const real=D.sessoes.filter(x=>x.realizada).sort((a,b)=>b.data.localeCompare(a.data)||b.id-a.id);
@@ -854,6 +876,7 @@ function init(){
   const nSess=D.sessoes.filter(x=>x.realizada&&x.data>='2025-01-01').length;
   if(nSess){CUSTO_SESSAO=despesasAte(Date.now())/nSess;$('#custo-sessao').textContent=`R$ ${(CUSTO_SESSAO/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} mil`;}
   semana();
+  conheca();
   if(LC) $('#rua-lista').innerHTML=LC.lugares.map(l=>`<option value="${esc(l.nome)}">`).join('');
   prefeito();
   render();

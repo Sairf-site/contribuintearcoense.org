@@ -410,7 +410,7 @@ const zap=(t,cls='',rotulo='Mandar no WhatsApp')=>`<a class="zap ${cls}" target=
 const dm=d=>d.split('-').reverse().slice(0,2).join('/');
 const mais=(h,cls='')=>h?`<details class="mais-acoes ${cls}"><summary>Mais ações</summary><div class="menu">${h}</div></details>`:'';
 const CANAL=''; // endereço do canal de WhatsApp, quando existir
-const CONTADOR=''; // GoatCounter: 'https://CODIGO.goatcounter.com/count' (sem cookies e sem dados pessoais). Vazio = desligado.
+const CONTADOR='https://contribuintearcoense.goatcounter.com/count'; // GoatCounter: 'https://CODIGO.goatcounter.com/count' (sem cookies e sem dados pessoais). Vazio = desligado.
 const imgBtn=(tipo,extra='',rot='📷 Imagem para Status')=>`<button type="button" class="btn-img" data-card="${tipo}" ${extra}>${rot}</button>`;
 // Card de imagem 1080×1350 (Status, Stories e feed), desenhado no navegador com dados já carregados na página
 function quebra(ctx,t,max){const ps=String(t).split(' '),ls=[];let l='';for(const w of ps){const x=l?l+' '+w:w;if(ctx.measureText(x).width>max&&l){ls.push(l);l=w}else l=x}if(l)ls.push(l);return ls}

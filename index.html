@@ -154,6 +154,10 @@ footer .fontes summary{cursor:pointer;font-weight:600;color:var(--ink);margin-bo
 .v9-num{margin:0 0 8px;font-size:13.5px;line-height:1.5}.v9-ver{margin-top:auto;justify-content:center;font-size:14px}
 .painel .big,.painel .big-vivo{font-size:clamp(21px,3.4vw,40px)}
 .painel h2 .pulso{margin-right:6px}
+.pref-linha{max-width:none;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;padding:7px max(2.4vw,12px);background:#081a31;color:#fff;font-size:13px;border-top:1px solid rgba(255,255,255,.15)}
+.pref-linha .pl-t{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--laranja);flex-basis:100%}
+.pref-linha b{font-variant-numeric:tabular-nums;font-size:14px}
+@media(min-width:700px){.pref-linha .pl-t{flex-basis:auto}}
 .dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .prefeito{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--laranja);border-radius:10px;max-width:760px}
 .prefeito h2{font:600 16px Inter,sans-serif;margin:0 0 4px}
@@ -332,14 +336,18 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="sub">custo médio desde a posse</p>
     </div>
   </div>
+  <!-- Regra permanente (pedido do usuário): arrecadação e gasto da Prefeitura ficam SEMPRE dentro do destaque; só a ênfase pode mudar. -->
+  <div class="wrap pref-linha" aria-label="Prefeitura desde a posse">
+    <span class="pl-t"><i class="pulso" aria-hidden="true"></i>Prefeitura desde a posse</span>
+    <span>arrecadou <b id="contador-arrec" aria-live="off">R$ 0,00</b></span>
+    <span>gastou <b id="contador-gastos" aria-live="off">R$ 0,00</b></span>
+  </div>
   <div class="wrap calc"><details><summary>Ver mais números</summary>
     <ul class="vivos">
       <li><span><i class="pulso" aria-hidden="true"></i>Salários dos 9 vereadores desde a posse</span><b id="contador" aria-live="off">R$ 0,00</b></li>
       <li><span>Câmara: custo por morador em 2025</span><b>R$ 103,61</b></li>
       <li><span>Prefeitura: arrecadado por morador em 2025</span><b>R$ 6.315,78</b></li>
       <li><span>Prefeitura: gasto por morador em 2025</span><b>R$ 4.921,79</b></li>
-      <li><span><i class="pulso" aria-hidden="true"></i>Prefeitura: arrecadação desde a posse</span><b id="contador-arrec" aria-live="off">R$ 0,00</b></li>
-      <li><span><i class="pulso" aria-hidden="true"></i>Prefeitura: gastos desde a posse</span><b id="contador-gastos" aria-live="off">R$ 0,00</b></li>
       <li><span>Dinheiro posto no orçamento da Prefeitura depois de aprovado (créditos adicionais), desde a posse</span><b>R$ 109,3 milhões</b></li>
     </ul>
     <p><b>Por morador:</b> valores pagos em 2025 divididos por 43.653 moradores (estimativa IBGE 2025). Câmara: R$ 4.522.956,66. Prefeitura: arrecadou R$ 275.702.925,07 e gastou R$ 214.850.752,37. A arrecadação inclui repasses do Estado e da União, que também são imposto.</p>

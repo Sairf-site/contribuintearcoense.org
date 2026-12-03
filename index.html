@@ -32,6 +32,10 @@ a{color:var(--acc)}
 header.band{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 .top p{margin:8px 0 0;max-width:62ch}
+.top .lema{margin:14px 0 0;font:500 clamp(24px,3.2vw,36px)/1.15 Spectral,Georgia,serif;color:var(--ink);text-wrap:balance}
+.top .lema span{color:var(--acc)}
+.top .sublema{margin:10px 0 0;font-size:17px}
+.top .indep{margin:12px 0 0}
 .filtro{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--soft)}
 select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -174,7 +178,9 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
   <div class="wrap top">
     <div>
       <h1>Contribuinte Arcoense</h1>
-      <p class="muted">Projeto independente, sem ligação com a Câmara Municipal nem com a Prefeitura de Arcos. Reúne, a partir de dados oficiais públicos, a presença, os votos, as propostas e os gastos de cada vereador, além da arrecadação e dos gastos da Prefeitura. <span id="atualizado"></span></p>
+      <p class="lema">Quem fiscaliza a Prefeitura? <span>E quem fiscaliza a Câmara?</span></p>
+      <p class="sublema"><b>Você.</b> Aqui estão a presença, os votos e os gastos de cada vereador, e o que o prefeito pediu e levou. Tudo com dados oficiais.</p>
+      <p class="muted small indep">Projeto independente, sem ligação com a Câmara Municipal nem com a Prefeitura de Arcos. <span id="atualizado"></span></p>
     </div>
     <label class="filtro" for="ver" id="filtro-ver">Destacar um vereador
       <select id="ver"><option value="">Todos</option></select>

@@ -273,13 +273,14 @@ const CLARO=[
  [/revisao geral anual|reajuste salarial|reajuste d[oe]s? (vencimentos|subsidios|salarios)/,'Aumento de salário de servidores ou de agentes públicos.'],
 ];
 const nrmE=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-// Alerta do contribuinte: opinião do site, com regra fixa por palavras da ementa, só para projetos do prefeito
+// Conta pro contribuinte: opinião do site, com regra fixa por palavras da ementa, só para projetos do prefeito
 const ALERTA=[['Mais dívida',/operacao de credito|emprestimo|financiamento/],
  ['Gasta mais sem pedir à Câmara',/limite (percentual|precentual)/],
  ['Imposto ou taxa a mais',/(institui|cria|majora|aumenta|eleva|reajusta)\w* .*(taxa|tributo|imposto|contribuicao de melhoria|iptu|\biss\b|preco publico|tarifa)/],
- ['Mais bônus e cargos',/gratificacao|abono|criacao de cargos|cria cargos|cargos temporarios/]];
+ ['Mais bônus e cargos',/gratificacao|abono|criacao de cargos|cria cargos|cargos temporarios/],
+ ['Dinheiro público para entidades',/subvenc|concessao de auxilios|concessao de contribuicoes|auxilio financeiro/]];
 function alerta(sigla,ementa,doPrefeito){if(!doPrefeito||!['PLOE','PLCE','PLS'].includes(sigla))return '';const e=nrmE(ementa);for(const [n,re] of ALERTA) if(re.test(e)) return n;return ''}
-const selo=a=>a?`<span class="alerta" title="Alerta do contribuinte: opinião deste site, com regra fixa">⚠ ${esc(a)}</span>`:'';
+const selo=a=>a?`<span class="alerta" title="Conta pro contribuinte: opinião deste site, com regra fixa">⚠ ${esc(a)}</span>`:'';
 const frase=t=>{t=String(t||'');const L=t.replace(/[^A-Za-zÀ-ÿ]/g,''),U=L.replace(/[^A-ZÀ-Þ]/g,'');return L&&U.length/L.length>.7?t.charAt(0)+t.slice(1).toLowerCase():t};
 function prefeito(){
   if(!PR) return;
@@ -293,7 +294,7 @@ function prefeito(){
    `<p class="pl-frase" style="flex-basis:100%">A Câmara fiscaliza ou carimba? ${ex.length-v.length?`${ex.length-v.length} ainda não foram votados. `:''}<a href="#propostas" id="pl-ver">Ver todos os projetos do prefeito</a>.</p>`;
   const al=PR.propostas.filter(p=>String(p.data)>='2025-01-01').filter(p=>!(p.sigla!=='PLS'&&PR.propostas.some(q=>q.sigla==='PLS'&&q.numero===p.numero&&q.ano===p.ano&&q.origem.includes('Prefeitura'))))
     .map(p=>[p,alerta(p.sigla,p.ementa,p.origem.includes('Prefeitura'))]).filter(x=>x[1]).sort((a,b)=>String(b[0].data).localeCompare(String(a[0].data)));
-  $('#pl-alertas').innerHTML=al.length?`<div class="alertas"><p><b>Alerta do contribuinte</b> · nossa opinião, com regra fixa: marcamos os pedidos do prefeito que trazem mais dívida, deixam o prefeito gastar mais sem pedir à Câmara, criam ou aumentam imposto e taxa, ou dão mais bônus e cargos.</p><details class="small"><summary style="cursor:pointer">Veja a regra</summary><p style="margin:6px 0">A marca aparece em projetos do prefeito cuja ementa fala em operação de crédito, empréstimo ou financiamento (mais dívida); limite percentual para créditos (gasta mais sem pedir à Câmara); criar ou aumentar taxa, tributo, imposto ou tarifa (imposto ou taxa a mais); gratificação, abono ou criação de cargos (mais bônus e cargos). A regra é a mesma para qualquer prefeito, e o texto oficial está no link.</p></details>${(()=>{const li=([p,a])=>{const u=vot[p.url]?ult(p):null;
+  $('#pl-alertas').innerHTML=al.length?`<div class="alertas"><p><b>⚠ Conta pro contribuinte</b> · nossa opinião, com regra fixa: marcamos os pedidos do prefeito que trazem mais dívida, deixam o prefeito gastar mais sem pedir à Câmara, criam ou aumentam imposto e taxa, dão mais bônus e cargos ou repassam dinheiro público a entidades.</p><details class="small"><summary style="cursor:pointer">Veja a regra</summary><p style="margin:6px 0">A marca aparece em projetos do prefeito cuja ementa fala em operação de crédito, empréstimo ou financiamento (mais dívida); limite percentual para créditos (gasta mais sem pedir à Câmara); criar ou aumentar taxa, tributo, imposto ou tarifa (imposto ou taxa a mais); gratificação, abono ou criação de cargos (mais bônus e cargos); subvenção, auxílio ou contribuição a entidades (dinheiro público para entidades). A regra é a mesma para qualquer prefeito, e o texto oficial está no link.</p></details>${(()=>{const li=([p,a])=>{const u=vot[p.url]?ult(p):null;
     return `<li>${selo(a)}<a href="${esc(p.url)}">${esc(POP[p.sigla]||p.sigla)} ${esc(p.numero)}/${esc(p.ano)}</a> — ${esc(frase(p.ementa).slice(0,80))}${p.ementa.length>80?'…':''} · ${u?`<b>${esc(u[1].startsWith('Aprovada')?'aprovado':'rejeitado')} ${u[2][0]} a ${u[2][1]}</b>`:'<b>ainda sem votação</b>'}</li>`};
     return `<ul>${al.slice(0,3).map(li).join('')}</ul>${al.length>3?`<details class="mais-al"><summary>Ver mais ${al.length-3}</summary><ul>${al.slice(3).map(li).join('')}</ul></details>`:''}`})()}</div>`:'';
   $('#prefeito').hidden=false;
@@ -370,7 +371,7 @@ function render(){
       <dt>Quórum</dt><dd>Número mínimo de votos ou de vereadores presentes para valer.</dd>
       <dt>Expediente e Ordem do Dia</dt><dd>As duas partes da reunião: a abertura, com leituras e pedidos, e as votações principais.</dd>
       <dt>Abstenção</dt><dd>O vereador estava lá, mas não votou nem sim nem não.</dd>
-      <dt>⚠ Alerta do contribuinte</dt><dd>Opinião deste site, com regra fixa, igual para qualquer prefeito. Marca projetos do Executivo cuja ementa fala em: operação de crédito, empréstimo ou financiamento (<b>mais dívida</b>); limite percentual para créditos (<b>gasta mais sem pedir à Câmara</b>); criar ou aumentar taxa, tributo, imposto ou tarifa (<b>imposto ou taxa a mais</b>); gratificação, abono ou criação de cargos (<b>mais bônus e cargos</b>).</dd>
+      <dt>⚠ Conta pro contribuinte</dt><dd>Opinião deste site, com regra fixa, igual para qualquer prefeito. Marca projetos do Executivo cuja ementa fala em: operação de crédito, empréstimo ou financiamento (<b>mais dívida</b>); limite percentual para créditos (<b>gasta mais sem pedir à Câmara</b>); criar ou aumentar taxa, tributo, imposto ou tarifa (<b>imposto ou taxa a mais</b>); gratificação, abono ou criação de cargos (<b>mais bônus e cargos</b>); subvenção, auxílio ou contribuição a entidades (<b>dinheiro público para entidades</b>).</dd>
     </dl></div>
   </aside></div>
   <h3 style="margin:36px 0 12px">Pauta completa (${s.itens.length} itens)</h3>${pauta(s)}

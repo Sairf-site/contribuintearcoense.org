@@ -36,6 +36,11 @@ header.band{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .top .lema span{color:var(--acc)}
 .top .sublema{margin:10px 0 0;font-size:17px}
 .top .indep{margin:12px 0 0}
+.rua-topo{margin:18px 0 0;max-width:620px}
+.rua-topo label{display:block;font-weight:600;font-size:15.5px;margin-bottom:6px}
+.rua-topo div{display:flex;gap:8px}
+.rua-topo input{flex:1;font:16px Inter,sans-serif;min-height:50px;padding:0 14px;border:2px solid var(--laranja);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rua-topo button{min-height:50px;padding:0 18px;border:0;border-radius:8px;background:var(--acc);color:var(--acc-ink);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .filtro{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--soft)}
 select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -181,6 +186,11 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="lema">Quem fiscaliza a Prefeitura? <span>E quem fiscaliza a Câmara?</span></p>
       <p class="sublema"><b>Você.</b> Aqui estão a presença, os votos e os gastos de cada vereador, e o que o prefeito pediu e levou. Tudo com dados oficiais.</p>
       <p class="muted small indep">Projeto independente, sem ligação com a Câmara Municipal nem com a Prefeitura de Arcos. <span id="atualizado"></span></p>
+      <form class="rua-topo" id="f-topo" role="search">
+        <label for="q-topo">O que os vereadores pediram pra sua rua?</label>
+        <div><input id="q-topo" type="search" list="lista-topo" placeholder="Ex.: Floresta, Av. Sanitária" autocomplete="off"><button type="submit">Ver pedidos</button></div>
+        <datalist id="lista-topo"></datalist>
+      </form>
     </div>
     <label class="filtro" for="ver" id="filtro-ver">Destacar um vereador
       <select id="ver"><option value="">Todos</option></select>
@@ -421,8 +431,12 @@ function init(){
   $('#ver').innerHTML='<option value="">Todos</option>'+D.vereadores.map(n=>`<option${n===ver?' selected':''}>${esc(n)}</option>`).join('');
   if(!D.vereadores.includes(ver)) ver='';
   $('#semanas').innerHTML=D.sessoes.map(s=>`<a href="#sessao-${s.id}" data-id="${s.id}" class="${s.realizada?'':'prox'}">${dCurta(s.data)}${s.tipo&&s.tipo!=='Ordinária'?' · '+esc(s.tipo):''}${s.realizada?'':' · próxima'}${R[s.id]?' · vídeo resumido':''}</a>`).join('');
+  if(LC) $('#lista-topo').innerHTML=LC.lugares.map(l=>`<option value="${esc(l.nome)}">`).join('');
   render();
 }
+$('#f-topo').addEventListener('submit',e=>{e.preventDefault();const v=$('#q-topo').value.trim();if(!v)return;qRua=v;
+  if(location.hash==='#ruas') render(); else location.hash='#ruas';
+  setTimeout(()=>$('.vistas').scrollIntoView({behavior:'smooth'}),50)});
 
 let tRua;
 $('#main').addEventListener('submit',e=>{if(e.target.id==='f-rua'){e.preventDefault();qRua=$('#q-rua').value;renderRuas()}});

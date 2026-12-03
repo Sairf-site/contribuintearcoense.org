@@ -152,6 +152,8 @@ footer .fontes summary{cursor:pointer;font-weight:600;color:var(--ink);margin-bo
 .v9{flex:0 0 190px;scroll-snap-align:start;border:1px solid var(--line);border-top:4px solid var(--marinho);border-radius:10px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column}
 .v9 h3{font:600 18px Spectral,Georgia,serif;margin:0}.v9-nome{margin:2px 0 0;font-size:13px}.v9-part{margin:2px 0 6px;font-size:13px;color:var(--soft)}
 .v9-num{margin:0 0 8px;font-size:13.5px;line-height:1.5}.v9-ver{margin-top:auto;justify-content:center;font-size:14px}
+.painel .big,.painel .big-vivo{font-size:clamp(21px,3.4vw,40px)}
+.painel h2 .pulso{margin-right:6px}
 .dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .prefeito{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--laranja);border-radius:10px;max-width:760px}
 .prefeito h2{font:600 16px Inter,sans-serif;margin:0 0 4px}
@@ -320,9 +322,9 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
   <div class="faixa" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap duas">
     <div class="bloco camara">
-      <h2>Câmara · por morador</h2>
-      <p class="big">R$ 103,61</p>
-      <p class="sub">pagos por cada morador em 2025</p>
+      <h2><i class="pulso" aria-hidden="true"></i>Câmara · gasto até agora</h2>
+      <p class="big big-vivo"><span id="contador-despesas" aria-live="off">R$ 0,00</span></p>
+      <p class="sub">tudo o que a Câmara pagou desde a posse (jan/2025)</p>
     </div>
     <div class="bloco prefeitura">
       <h2>Câmara · cada reunião</h2>
@@ -333,7 +335,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
   <div class="wrap calc"><details><summary>Ver mais números</summary>
     <ul class="vivos">
       <li><span><i class="pulso" aria-hidden="true"></i>Salários dos 9 vereadores desde a posse</span><b id="contador" aria-live="off">R$ 0,00</b></li>
-      <li><span><i class="pulso" aria-hidden="true"></i>Tudo o que a Câmara pagou desde a posse</span><b id="contador-despesas" aria-live="off">R$ 0,00</b></li>
+      <li><span>Câmara: custo por morador em 2025</span><b>R$ 103,61</b></li>
       <li><span>Prefeitura: arrecadado por morador em 2025</span><b>R$ 6.315,78</b></li>
       <li><span>Prefeitura: gasto por morador em 2025</span><b>R$ 4.921,79</b></li>
       <li><span><i class="pulso" aria-hidden="true"></i>Prefeitura: arrecadação desde a posse</span><b id="contador-arrec" aria-live="off">R$ 0,00</b></li>

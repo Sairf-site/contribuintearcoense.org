@@ -134,6 +134,19 @@ footer .fontes summary{cursor:pointer;font-weight:600;color:var(--ink);margin-bo
 .semana-card .btn-img{border-color:#fff;color:#fff;background:transparent}
 .menu .btn-img{min-height:44px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn-img{border-color:#7fa3ff;color:#cfe0ff}}
+.rua-mini{margin:14px 0 0;max-width:760px}.rua-mini label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.rua-mini div{display:flex;gap:8px}.rua-mini input{flex:1;min-width:0;font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rua-mini .btn{min-height:44px}
+.sc-ap-t{margin:10px 0 2px;font-weight:700;font-size:14px;color:var(--laranja)}.sc-ap{margin:0;padding-left:18px;font-size:15px;line-height:1.45}.sc-ap li{margin:3px 0}
+.sc-mais{margin:2px 0 0;font-size:13.5px;opacity:.85}
+.painel .calc ul.vivos{margin:4px 0 10px;border-top:0}.painel .calc .vivos li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.painel .calc .vivos li span{opacity:.9}
+.unan-ctx{margin:-4px 0 12px;font-size:14px;color:var(--soft);max-width:70ch}
+.alerta.neutro{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.selo-btn.neutro[aria-pressed=true]{background:var(--marinho);color:#fff}
+.btn.tel{width:100%;justify-content:center;font-size:16px;font-weight:700;background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.mais-fim{padding-top:20px!important;padding-bottom:4px!important}
+.sub-lista>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
 .dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .prefeito{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--laranja);border-radius:10px;max-width:760px}
 .prefeito h2{font:600 16px Inter,sans-serif;margin:0 0 4px}
@@ -294,6 +307,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="sublema"><b>Você.</b> Aqui estão a presença, os votos e os gastos de cada vereador, e o que o prefeito pediu e levou. Tudo com dados oficiais.</p>
       <p class="muted small indep">Projeto independente, sem ligação com a Câmara Municipal nem com a Prefeitura de Arcos.</p>
       <section class="semana-card" id="esta-semana" aria-label="Esta semana"><p class="muted" style="margin:0">Carregando a reunião da semana…</p></section>
+      <form class="rua-mini" id="rua-mini" role="search"><label for="rua-q">O que pediram para a sua rua?</label><div><input id="rua-q" type="search" list="rua-lista" placeholder="Ex.: Floresta, Av. Sanitária" autocomplete="off"><button type="submit" class="btn">Buscar</button></div><datalist id="rua-lista"></datalist></form>
     </div>
   </div>
 </header>
@@ -303,28 +317,28 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
     <div class="bloco camara">
       <h2>Câmara · por morador</h2>
       <p class="big">R$ 103,61</p>
-      <p class="sub">pagos em 2025 · <b id="custo-sessao">—</b> por reunião</p>
-      <ul class="vivos">
-        <li><span><i class="pulso" aria-hidden="true"></i>Salários desde a posse</span><b id="contador" aria-live="off">R$ 0,00</b></li>
-        <li><span><i class="pulso" aria-hidden="true"></i>Despesas desde a posse</span><b id="contador-despesas" aria-live="off">R$ 0,00</b></li>
-      </ul>
+      <p class="sub">pagos por cada morador em 2025</p>
     </div>
     <div class="bloco prefeitura">
-      <h2>Prefeitura · por morador</h2>
-      <p class="big">R$ 6.315,78</p>
-      <p class="sub">arrecadados em 2025 · gastou R$ 4.921,79</p>
-      <ul class="vivos">
-        <li><span><i class="pulso" aria-hidden="true"></i>Arrecadação desde a posse</span><b id="contador-arrec" aria-live="off">R$ 0,00</b></li>
-        <li><span><i class="pulso" aria-hidden="true"></i>Gastos desde a posse</span><b id="contador-gastos" aria-live="off">R$ 0,00</b></li>
-        <li><span>Orçamento aumentado no ano</span><b>R$ 109,3 milhões</b></li>
-      </ul>
+      <h2>Câmara · cada reunião</h2>
+      <p class="big" id="custo-sessao">—</p>
+      <p class="sub">custo médio desde a posse</p>
     </div>
   </div>
-  <div class="wrap calc"><details><summary>Como calculamos</summary>
+  <div class="wrap calc"><details><summary>Ver mais números</summary>
+    <ul class="vivos">
+      <li><span><i class="pulso" aria-hidden="true"></i>Salários dos 9 vereadores desde a posse</span><b id="contador" aria-live="off">R$ 0,00</b></li>
+      <li><span><i class="pulso" aria-hidden="true"></i>Tudo o que a Câmara pagou desde a posse</span><b id="contador-despesas" aria-live="off">R$ 0,00</b></li>
+      <li><span>Prefeitura: arrecadado por morador em 2025</span><b>R$ 6.315,78</b></li>
+      <li><span>Prefeitura: gasto por morador em 2025</span><b>R$ 4.921,79</b></li>
+      <li><span><i class="pulso" aria-hidden="true"></i>Prefeitura: arrecadação desde a posse</span><b id="contador-arrec" aria-live="off">R$ 0,00</b></li>
+      <li><span><i class="pulso" aria-hidden="true"></i>Prefeitura: gastos desde a posse</span><b id="contador-gastos" aria-live="off">R$ 0,00</b></li>
+      <li><span>Dinheiro posto no orçamento da Prefeitura depois de aprovado (créditos adicionais), desde a posse</span><b>R$ 109,3 milhões</b></li>
+    </ul>
     <p><b>Por morador:</b> valores pagos em 2025 divididos por 43.653 moradores (estimativa IBGE 2025). Câmara: R$ 4.522.956,66. Prefeitura: arrecadou R$ 275.702.925,07 e gastou R$ 214.850.752,37. A arrecadação inclui repasses do Estado e da União, que também são imposto.</p>
     <p><b>Por reunião:</b> tudo o que a Câmara pagou desde a posse dividido pelas reuniões realizadas desde 1º/1/2025.</p>
     <p><b>Contadores ao vivo:</b> totais oficiais até a última consulta ao portal da transparência; depois, avançam pela média diária de 2026.</p>
-    <p><b>Orçamento aumentado:</b> créditos adicionais desde a posse, R$ 109.269.162,63 (2025: R$ 56.208.600,21 · 2026 até 23/11: R$ 53.060.562,42). Fontes completas no rodapé.</p>
+    <p><b>Créditos adicionais:</b> R$ 109.269.162,63 desde a posse (2025: R$ 56.208.600,21 · 2026 até 23/11: R$ 53.060.562,42). Fontes completas no rodapé.</p>
   </details></div>
 </section>
 <div class="band pos-painel"><div class="wrap">
@@ -333,19 +347,25 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
     <div class="pl-nums" id="pl-nums"></div>
     <div id="pl-alertas"></div>
   </section>
-  <section class="familia" aria-labelledby="fam-tit">
-    <h2 id="fam-tit">Quanto a sua família pagou?</h2>
-    <form id="fam-form" class="fam-linha"><label for="fam-n">Pessoas na sua casa</label>
-      <span class="fam-ctl"><button type="button" data-fam="-1" aria-label="Menos uma pessoa">−</button><input id="fam-n" type="number" inputmode="numeric" min="1" max="20" value="4"><button type="button" data-fam="1" aria-label="Mais uma pessoa">+</button></span></form>
-    <p class="fam-res" id="fam-res" aria-live="polite"></p>
-    <p class="fam-nota">Média por morador em 2025 multiplicada pelas pessoas da casa. Não é o imposto que cada um pagou de fato.</p>
-    <div class="fam-acoes" id="fam-acoes"></div>
-    <p class="desde" id="desde" aria-live="off"></p>
-  </section>
   <div class="espalhe">
     <p><b>Viu algo que incomoda?</b> Mande para os grupos da família e do bairro. Quer perguntar direto? Use a <a href="#linha-direta" id="ir-linha">linha direta</a>.</p>
     <a class="zap" id="zap-geral" target="_blank" rel="noopener" href="https://wa.me/?text=Quem%20fiscaliza%20a%20Prefeitura%3F%20E%20quem%20fiscaliza%20a%20C%C3%A2mara%3F%20Veja%20presen%C3%A7a%2C%20votos%20e%20gastos%20de%20cada%20vereador%20de%20Arcos%2C%20com%20dados%20oficiais%3A%20https%3A%2F%2Fcontribuintearcoense.com.br%2F">Mandar no WhatsApp</a>
   </div>
+</div></div>
+<nav class="vistas band" aria-label="Seções"><a href="#semana" id="v-semana">Esta semana</a><a href="#propostas" id="v-prop">Quem propõe o quê</a><a href="#ruas" id="v-ruas">Minha rua</a></nav>
+<div class="filtro-bar" id="filtro-ver"><label class="filtro-linha" for="ver">Destacar um vereador <select id="ver"><option value="">Todos</option></select></label></div>
+<nav class="semanas" id="semanas" aria-label="Sessões"></nav>
+<main id="main" class="band"><div class="wrap"><p class="muted">Carregando dados da Câmara…</p></div></main>
+<div class="band mais-fim"><div class="wrap">
+  <section class="familia" aria-labelledby="fam-tit">
+    <h2 id="fam-tit">Quanto a sua família pagou para a Câmara?</h2>
+    <form id="fam-form" class="fam-linha"><label for="fam-n">Pessoas na sua casa</label>
+      <span class="fam-ctl"><button type="button" data-fam="-1" aria-label="Menos uma pessoa">−</button><input id="fam-n" type="number" inputmode="numeric" min="1" max="20" value="4"><button type="button" data-fam="1" aria-label="Mais uma pessoa">+</button></span></form>
+    <p class="fam-res" id="fam-res" aria-live="polite"></p>
+    <p class="fam-nota">Conta: tudo o que a Câmara pagou em 2025 (R$ 4,52 milhões) dividido pelos 43.653 moradores (IBGE) e multiplicado pelas pessoas da casa. É uma média, não um boleto.</p>
+    <div class="fam-acoes" id="fam-acoes"></div>
+    <p class="desde" id="desde" aria-live="off"></p>
+  </section>
 </div></div>
 <section class="diarias-linha" aria-label="Diárias dos vereadores">
   <div class="wrap linha-d">
@@ -354,10 +374,6 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
     <p id="dv-res" aria-live="polite"></p>
   </div>
 </section>
-<nav class="vistas band" aria-label="Seções"><a href="#semana" id="v-semana">Esta semana</a><a href="#propostas" id="v-prop">Quem propõe o quê</a><a href="#ruas" id="v-ruas">Minha rua</a></nav>
-<div class="filtro-bar" id="filtro-ver"><label class="filtro-linha" for="ver">Destacar um vereador <select id="ver"><option value="">Todos</option></select></label></div>
-<nav class="semanas" id="semanas" aria-label="Sessões"></nav>
-<main id="main" class="band"><div class="wrap"><p class="muted">Carregando dados da Câmara…</p></div></main>
 <footer class="band"><div class="wrap">
   <p style="margin:0 0 12px"><b>Ajude a espalhar:</b> <a href="cartaz.html">cartaz com QR code para imprimir (A4)</a>.</p>
   <p id="aviso-contador" class="small" hidden style="margin:0 0 12px">Este site conta visitas e cliques de forma agregada, sem cookies e sem guardar dados pessoais (GoatCounter).</p>
@@ -373,7 +389,7 @@ const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 const dLonga=d=>{const [a,m,dd]=d.split('-');return `${+dd} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]} de ${a}`};
 const dCurta=d=>{const [a,m,dd]=d.split('-');return `${+dd} ${MES[m-1]} ${a.slice(2)}`};
 const NOME={S:'Sim',N:'Não',A:'Abstenção','-':'Não votou'};
-let TUDO=false,D,R={},ver='',CUSTO_SESSAO=0,AL=[],LI=null,fSelo='';
+let PSTAT=null,TUDO=false,D,R={},ver='',CUSTO_SESSAO=0,AL=[],LI=null,fSelo='';
 try{ver=localStorage.getItem('ver')||''}catch(e){}
 
 // Juridiquês traduzido: nome popular de cada tipo oficial (o nome oficial continua no link e na dica)
@@ -402,7 +418,8 @@ const ALERTA=[['Mais dívida',/operacao de credito|emprestimo|financiamento/],
  ['Gasta mais sem pedir à Câmara',/limite (percentual|precentual)/],
  ['Imposto ou taxa a mais',/(institui|cria|majora|aumenta|eleva|reajusta)\w* .*(taxa|tributo|imposto|contribuicao de melhoria|iptu|\biss\b|preco publico|tarifa)/],
  ['Mais bônus e cargos',/gratificacao|abono|criacao de cargos|cria cargos|cargos temporarios/],
- ['Dinheiro público para entidades',/subvenc|concessao de auxilios|concessao de contribuicoes|auxilio financeiro/]];
+ ['Repasse a entidades',/subvenc|concessao de auxilios|concessao de contribuicoes|auxilio financeiro/]];
+const NEUTRO=new Set(['Repasse a entidades']);const ico=a=>NEUTRO.has(a)?'ℹ':'⚠';
 function alerta(sigla,ementa,doPrefeito){if(!doPrefeito||!['PLOE','PLCE','PLS'].includes(sigla))return '';const e=nrmE(ementa);for(const [n,re] of ALERTA) if(re.test(e)) return n;return ''}
 const SITE='https://contribuintearcoense.com.br/';
 const zapURL=t=>'https://wa.me/?text='+encodeURIComponent(t);
@@ -452,19 +469,19 @@ function cardVereador(n){
 }
 function cardSelo(i){
   const [p,a]=AL[i],u=VOTP[p.url]?[...VOTP[p.url]].sort().at(-1):null;
-  return [{eti:`⚠ Conta pro contribuinte · ${a}`,titulo:`${POP[p.sigla]||p.sigla} ${p.numero}/${p.ano}`,texto:frase(p.ementa).slice(0,170)+(p.ementa.length>170?'…':''),
+  return [{eti:NEUTRO.has(a)?`ℹ Para onde vai o dinheiro · ${a}`:`⚠ Conta pro contribuinte · ${a}`,titulo:`${POP[p.sigla]||p.sigla} ${p.numero}/${p.ano}`,texto:frase(p.ementa).slice(0,170)+(p.ementa.length>170?'…':''),
     linhas:[u?[`${u[2][0]} a ${u[2][1]}`,`${u[1].startsWith('Aprovada')?'aprovado':'rejeitado'} pela Câmara em ${u[0].split('-').reverse().join('/')}`]:['—','ainda sem votação']],
-    nota:'Selo “Conta pro contribuinte”: opinião do site, com regra fixa igual para qualquer prefeito.'},`conta-${p.sigla}-${p.numero}-${p.ano}`,`${a}: ${SITE}`];
+    nota:NEUTRO.has(a)?'Repasse a entidade: informação do site, sem julgamento.':'Selo “Conta pro contribuinte”: opinião do site, com regra fixa igual para qualquer prefeito.'},`conta-${p.sigla}-${p.numero}-${p.ano}`,`${a}: ${SITE}`];
 }
 const POPM=43653,PM={cam:4522956.66,arr:275702925.07,gas:214850752.37};
 function famN(){const v=parseInt($('#fam-n').value,10);return Math.min(20,Math.max(1,isNaN(v)?1:v))}
 function familia(){
-  const k=famN(),c=PM.cam/POPM*k,a=PM.arr/POPM*k,g=PM.gas/POPM*k;
-  $('#fam-res').innerHTML=`Em 2025, uma casa com <b>${k}</b> pessoa${k>1?'s':''} pagou em média <b>${brl.format(c)}</b> para a Câmara. A Prefeitura arrecadou <b>${brl.format(a)}</b> e gastou <b>${brl.format(g)}</b> no equivalente a essa família.`;
-  const t=`Em 2025, uma família de ${k} em Arcos pagou em média ${brl.format(c)} para a Câmara. A Prefeitura arrecadou ${brl.format(a)} e gastou ${brl.format(g)} no equivalente a ela. Faça a conta da sua casa: ${SITE}`;
+  const k=famN(),c=PM.cam/POPM*k;
+  $('#fam-res').innerHTML=`Em 2025, manter a Câmara de Arcos custou em média <b>${brl.format(c)}</b> para uma casa com <b>${k}</b> pessoa${k>1?'s':''}.`;
+  const t=`Em 2025, manter a Câmara de Arcos custou em média ${brl.format(c)} para uma casa com ${k} pessoa${k>1?'s':''} (R$ 103,61 por morador). Faça a conta da sua casa: ${SITE}`;
   $('#fam-acoes').innerHTML=zap(t)+imgBtn('familia');
 }
-function cardFamilia(){const k=famN();return [{eti:'Quanto a sua família pagou? · 2025',titulo:`Uma casa com ${k} pessoa${k>1?'s':''} em Arcos`,linhas:[[brl.format(PM.cam/POPM*k),'pagos para a Câmara de Arcos'],[brl.format(PM.arr/POPM*k),'arrecadados pela Prefeitura'],[brl.format(PM.gas/POPM*k),'gastos pela Prefeitura']],nota:'Média por morador em 2025 (IBGE: 43.653 moradores) multiplicada pelas pessoas da casa. Não é o imposto que cada um pagou de fato.',fonte:'Dados oficiais: portal da transparência de Arcos e IBGE'},`familia-${k}`,`Faça a conta da sua casa: ${SITE}`]}
+function cardFamilia(){const k=famN();return [{eti:'Quanto a sua família pagou para a Câmara? · 2025',titulo:`Uma casa com ${k} pessoa${k>1?'s':''} em Arcos`,linhas:[[brl.format(PM.cam/POPM*k),'para manter a Câmara de Arcos em 2025'],['R$ 103,61','por morador']],nota:'Tudo o que a Câmara pagou em 2025 (R$ 4,52 milhões) dividido por 43.653 moradores (IBGE) e multiplicado pelas pessoas da casa. É uma média, não um boleto.',fonte:'Dados oficiais: portal da transparência de Arcos e IBGE'},`familia-${k}`,`Faça a conta da sua casa: ${SITE}`]}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-fam]');if(f){$('#fam-n').value=Math.min(20,Math.max(1,famN()+ +f.dataset.fam));familia();return}
   const b=e.target.closest('[data-card]');if(!b)return;
@@ -472,12 +489,13 @@ document.addEventListener('click',e=>{
   conta('imagem-'+t);compartilhaCard(...spec);
 });
 document.addEventListener('input',e=>{if(e.target.id==='fam-n')familia()});
+document.addEventListener('submit',e=>{if(e.target.id==='rua-mini'){e.preventDefault();const v=$('#rua-q').value.trim();if(!v)return;qRua=v;const h='#ruas='+encodeURIComponent(v);if(location.hash!==h)history.pushState(null,'',h);render();$('.vistas').scrollIntoView({behavior:'smooth'})}});
 document.addEventListener('submit',e=>{if(e.target.id==='fam-form'){e.preventDefault();familia()}});
 // contador de visitas (GoatCounter): conta cliques nos botões de compartilhar e perguntar, sem dados pessoais
 function conta(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'clique/'+n,title:n,event:true})}catch(_){}}
 document.addEventListener('click',e=>{const a=e.target.closest('a.zap,a.perg,#sc-ver');if(a)conta(a.classList.contains('zap')?'whatsapp':a.id==='sc-ver'?'ver-reuniao':'email')},true);
 let VOTP={};
-const selo=a=>a?`<span class="alerta" title="Conta pro contribuinte: opinião deste site, com regra fixa">⚠ ${esc(a)}</span>`:'';
+const selo=a=>a?(NEUTRO.has(a)?`<span class="alerta neutro" title="Informação, sem julgamento">ℹ ${esc(a)}</span>`:`<span class="alerta" title="Conta pro contribuinte: opinião deste site, com regra fixa">⚠ ${esc(a)}</span>`):'';
 const frase=t=>{t=String(t||'');const L=t.replace(/[^A-Za-zÀ-ÿ]/g,''),U=L.replace(/[^A-ZÀ-Þ]/g,'');return L&&U.length/L.length>.7?t.charAt(0)+t.slice(1).toLowerCase():t};
 function prefeito(){
   if(!PR) return;
@@ -486,17 +504,17 @@ function prefeito(){
   const v=ex.filter(p=>vot[p.url]),ult=p=>[...vot[p.url]].sort().at(-1),pri=p=>[...vot[p.url]].sort()[0];
   const ap=v.filter(p=>ult(p)[1].startsWith('Aprovada')),sem=ap.filter(p=>ult(p)[2][1]===0).length;
   const dias=v.map(p=>(Date.parse(pri(p)[0])-Date.parse(p.data))/864e5).sort((a,b)=>a-b),m=dias.length?(dias.length%2?dias[(dias.length-1)/2]:(dias[dias.length/2-1]+dias[dias.length/2])/2):0;
-  const nf=x=>x.toLocaleString('pt-BR');
+  const nf=x=>x.toLocaleString('pt-BR');PSTAT={ap:ap.length,v:v.length};
   $('#pl-nums').innerHTML=`<p class="pl-linha"><b>${nf(ex.length)}</b> projetos enviados desde a posse · <b>${ap.length} de ${v.length}</b> votados foram aprovados · <b>${sem}</b> sem nenhum voto contra · <b>${nf(m)} dias</b> é o tempo típico até a votação.${ex.length-v.length?` ${ex.length-v.length} ainda sem votação.`:''} <span class="pl-perg">A Câmara fiscaliza ou carimba?</span> <a href="#propostas" id="pl-ver">Ver todos</a> · <a href="#linha-prefeitura" id="ir-pref">Cobrar a Prefeitura</a></p>`;
   AL=PR.propostas.filter(p=>String(p.data)>='2025-01-01').filter(p=>!(p.sigla!=='PLS'&&PR.propostas.some(q=>q.sigla==='PLS'&&q.numero===p.numero&&q.ano===p.ano&&q.origem.includes('Prefeitura'))))
     .map(p=>[p,alerta(p.sigla,p.ementa,p.origem.includes('Prefeitura'))]).filter(x=>x[1]).sort((a,b)=>String(b[0].data).localeCompare(String(a[0].data)));
   LI=([p,a])=>{const u=vot[p.url]?ult(p):null;
-    const msg=`⚠ ${a}: ${POPLONGO[p.sigla]?POPLONGO[p.sigla].split(' (')[0].replace('Lei proposta pelo prefeito','Lei do prefeito'):'Projeto do prefeito'} nº ${p.numero}/${p.ano} — ${frase(p.ementa).slice(0,140)}${p.ementa.length>140?'…':''} ${u?`A Câmara ${u[1].startsWith('Aprovada')?'aprovou':'rejeitou'} por ${u[2][0]} a ${u[2][1]}. Veja como cada vereador votou: ${SITE}#sessao-${u[3]}`:`Ainda não foi votado. Acompanhe: ${SITE}`}`;
+    const msg=`${ico(a)} ${a}: ${POPLONGO[p.sigla]?POPLONGO[p.sigla].split(' (')[0].replace('Lei proposta pelo prefeito','Lei do prefeito'):'Projeto do prefeito'} nº ${p.numero}/${p.ano} — ${frase(p.ementa).slice(0,140)}${p.ementa.length>140?'…':''} ${u?`A Câmara ${u[1].startsWith('Aprovada')?'aprovou':'rejeitou'} por ${u[2][0]} a ${u[2][1]}. Veja como cada vereador votou: ${SITE}#sessao-${u[3]}`:`Ainda não foi votado. Acompanhe: ${SITE}`}`;
     return `<li><a href="${esc(p.url)}">${esc(POP[p.sigla]||p.sigla)} ${esc(p.numero)}/${esc(p.ano)}</a> — ${esc(frase(p.ementa).slice(0,90))}${p.ementa.length>90?'…':''} · ${u?`<b>${esc(u[1].startsWith('Aprovada')?'aprovado':'rejeitado')} ${u[2][0]} a ${u[2][1]}</b>`:'<b>ainda sem votação</b>'}${zap(msg,'mini')}${mais(`<a class="perg mini" href="${esc(mailto(Object.values(CONTATO).join(','),`${POP[p.sigla]||p.sigla} ${p.numero}/${p.ano}: pergunta de um morador de Arcos`,`Senhores vereadores e senhoras vereadoras,\n\nSobre o projeto do prefeito ${p.tipo} nº ${p.numero}/${p.ano} — ${frase(p.ementa)}\n${u?`A Câmara ${u[1].startsWith('Aprovada')?'aprovou':'rejeitou'} por ${u[2][0]} a ${u[2][1]} em ${dm(u[0])}/${u[0].slice(0,4)}.`:'O projeto ainda não foi votado.'}\n\nGostaria de entender a posição de cada um e o impacto disso para o contribuinte.`+ASSIN))}">✉ Cobrar os 9</a><a class="perg mini" href="${esc(mailto(PREF_OUV.email,`Pedido de informação: ${p.tipo} nº ${p.numero}/${p.ano}`,`À Ouvidoria da Prefeitura de Arcos,\n\nCom base na Lei de Acesso à Informação (Lei 12.527/2011), peço informações sobre o projeto ${p.tipo} nº ${p.numero}/${p.ano} — ${frase(p.ementa)}\n\n1. Qual o custo total para os cofres do município?\n2. De onde sai o dinheiro e o que deixa de ser feito por causa dele?\n3. Qual a justificativa e quais os resultados esperados?\n\nPeço o número de protocolo desta manifestação.`+ASSIN))}">✉ Perguntar à Prefeitura</a>${imgBtn('selo',`data-i="${AL.findIndex(x=>x[0]===p)}"`)}`,'mini-acoes')}</li>`};
   const cont={};AL.forEach(([,a])=>cont[a]=(cont[a]||0)+1);
-  $('#pl-alertas').innerHTML=AL.length?`<div class="alertas"><p class="sel-tit"><b>⚠ Conta pro contribuinte</b> <span class="muted">· nossa opinião · toque num selo para ver os pedidos · <button type="button" class="linkbtn" data-regra>ver a regra</button></span></p>
-    <div class="selos" role="group" aria-label="Filtrar por selo">${ALERTA.filter(([n])=>cont[n]).map(([n])=>`<button type="button" class="alerta selo-btn" data-selo="${esc(n)}" aria-pressed="false">⚠ ${esc(n)} <b>${cont[n]}</b></button>`).join('')}</div>
-    <p class="regra-txt small" hidden>A marca aparece em projetos do prefeito cuja ementa fala em operação de crédito, empréstimo ou financiamento (mais dívida); limite percentual para créditos (gasta mais sem pedir à Câmara); criar ou aumentar taxa, tributo, imposto ou tarifa (imposto ou taxa a mais); gratificação, abono ou criação de cargos (mais bônus e cargos); subvenção, auxílio ou contribuição a entidades (dinheiro público para entidades). A regra é a mesma para qualquer prefeito, e o texto oficial está no link.</p>
+  $('#pl-alertas').innerHTML=AL.length?`<div class="alertas"><p class="sel-tit"><b>⚠ Conta pro contribuinte</b> <span class="muted">· nossa opinião · ℹ = só informação · toque para ver os pedidos · <button type="button" class="linkbtn" data-regra>ver a regra</button></span></p>
+    <div class="selos" role="group" aria-label="Filtrar por selo">${ALERTA.filter(([n])=>cont[n]).map(([n])=>`<button type="button" class="alerta selo-btn${NEUTRO.has(n)?' neutro':''}" data-selo="${esc(n)}" aria-pressed="false">${ico(n)} ${esc(n)} <b>${cont[n]}</b></button>`).join('')}</div>
+    <p class="regra-txt small" hidden>A marca aparece em projetos do prefeito cuja ementa fala em operação de crédito, empréstimo ou financiamento (mais dívida); limite percentual para créditos (gasta mais sem pedir à Câmara); criar ou aumentar taxa, tributo, imposto ou tarifa (imposto ou taxa a mais); gratificação, abono ou criação de cargos (mais bônus e cargos). Repasses a entidades (subvenção, auxílio ou contribuição) aparecem com ℹ, só como informação: muitos vão para hospital, escola e assistência, e o site não julga. A regra é a mesma para qualquer prefeito, e o texto oficial está no link.</p>
     <ul id="sel-lista" hidden></ul></div>`:'';
   $('#zap-geral').href=zapURL(`Quem fiscaliza a Prefeitura? E quem fiscaliza a Câmara? O prefeito de Arcos mandou ${ex.length} projetos desde a posse; dos ${v.length} já votados, ${ap.length} foram aprovados, ${sem} sem nenhum voto contra. Veja presença, votos e gastos de cada vereador, com dados oficiais: ${SITE}`);
   $('#prefeito').hidden=false;
@@ -550,7 +568,7 @@ function resumo(s){
 }
 
 function pauta(s){
-  if(!s.itens.length) return `<div class="vazio">Pauta ainda não publicada no SAPL.</div>`;
+  if(!s.itens.length) return `<div class="vazio">Pauta ainda não publicada no sistema oficial da Câmara.</div>`;
   return `<table class="pauta stack"><thead><tr><th>Fase</th><th>Matéria</th><th>Autoria</th><th>Resultado</th></tr></thead><tbody>${
     s.itens.map(i=>{const mv=ver&&i.votos?i.votos[ver]:null;
     const c=claro(i);return `<tr><td>${esc(FASE[i.fase]||i.fase)}</td><td>${POPLONGO[i.sigla]?`<span class="pop">${esc(POPLONGO[i.sigla])}</span>`:''}${selo(alerta(i.sigla,i.ementa,['PLOE','PLCE'].includes(i.sigla)))}<a href="${esc(i.url)}">${esc(i.materia)}</a><span class="em">${esc(i.ementa)}</span>${c?`<span class="claro"><b>Em português claro:</b> ${esc(c)}</span>`:''}</td><td>${esc(i.autores)}</td><td class="r"><span class="res ${esc(i.resultado)}">${esc(txtRes(i.resultado)||'—')}</span>${i.placar?`<div class="small muted">${i.placar[0]} sim · ${i.placar[1]} não · ${i.placar[2]} abst.</div>`:''}${ver&&i.votos?`<div class="meu">${esc(ver)}: <b>${mv?NOME[mv]:'ausente'}</b>${mv&&mv!=='-'?` ${perg(ver,`Seu voto: ${i.materia}`,`${trat(ver)},\n\nNa reunião da Câmara de ${dm(s.data)}/${s.data.slice(0,4)}, você votou ${NOME[mv].toUpperCase()} em: ${i.materia} — ${frase(i.ementa)}\nResultado: ${txtRes(i.resultado)}${i.placar?` (${i.placar[0]} sim, ${i.placar[1]} não, ${i.placar[2]} abstenções)`:''}.\n\nGostaria de entender por que você votou assim.`+ASSIN,'perguntar por quê')}`:''}</div>`:''}</td></tr>`}).join('')}</tbody></table>`;
@@ -564,7 +582,7 @@ function emFrase(s,vot){
   const tipos=Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${n} ${n>1?(PL[k]||k.toLowerCase()):k.charAt(0).toLowerCase()+k.slice(1)}`);
   const lista=tipos.length>1?tipos.slice(0,-1).join(', ')+' e '+tipos.at(-1):(tipos[0]||'');
   const div=vot.filter(i=>i.placar[1]||i.placar[2]),rej=vot.filter(i=>/^Rejeitada/.test(i.resultado));
-  const al=s.itens.filter(i=>alerta(i.sigla,i.ementa,['PLOE','PLCE'].includes(i.sigla)));
+  const al=s.itens.filter(i=>{const a=alerta(i.sigla,i.ementa,['PLOE','PLCE'].includes(i.sigla));return a&&!NEUTRO.has(a)});
   let f=`${pres}. ${vot.length?`${vot.length} votaç${vot.length===1?'ão':'ões'} (${lista})`:'Nenhuma votação'}`;
   if(vot.length) f+= div.length?`; ${div.length===1?'só uma teve':div.length+' tiveram'} voto contra ou abstenção: ${div.map(i=>`${curto(i)} (${i.placar[0]} a ${i.placar[1]})`).join(', ')}`:`, ${vot.length===1?'aprovada':'todas'} sem nenhum voto contra`;
   const vet=rej.filter(i=>i.sigla==='RV'),rj=rej.filter(i=>i.sigla!=='RV');
@@ -590,27 +608,32 @@ const perg=(n,assunto,corpo,rot)=>CONTATO[n]?`<a class="perg" href="${esc(mailto
 const PREF_OUV={online:'https://webapp1-arcos.cidade360.cloud/opnet',email:'ouvidoria@arcos.mg.gov.br',tel:'(37) 3352-2583',telLink:'+553733522583',end:'Praça Floriano Peixoto, 130, Centro (Poupa Tempo)',hora:'das 8h às 18h',prefeito:'https://arcos.mg.gov.br/fale-com-o-prefeito',geral:'(37) 3359-7900',geralLink:'+553733597900'};
 function linhaPrefeitura(){
   const corpo=`À Ouvidoria da Prefeitura de Arcos,\n\nSou morador(a) de Arcos e gostaria de registrar / perguntar:\n\n[escreva aqui a sua reclamação, denúncia, sugestão ou pergunta]\n\nPeço o número de protocolo desta manifestação.`+ASSIN;
-  return `<div class="card linha" id="linha-prefeitura"><h3>Linha direta com a Prefeitura</h3><p class="small muted" style="margin:6px 0 10px">Canais oficiais da Prefeitura de Arcos. Guarde sempre o número do protocolo.</p>
+  return `<div class="card linha" id="linha-prefeitura"><h3>Linha direta com a Prefeitura</h3>
+  <a class="btn pri tel" href="tel:${PREF_OUV.telLink}">📞 Ligar para a Ouvidoria</a>
+  <p class="small muted" style="margin:6px 0 10px">${PREF_OUV.tel} · ${PREF_OUV.end}, ${PREF_OUV.hora}. Guarde sempre o número do protocolo.</p>
+  <details class="sub-lista"><summary>Outros canais: internet, e-mail e Fale com o Prefeito</summary>
   <ul class="canais">
    <li><b>Ouvidoria pela internet</b><span>Registre sua manifestação e acompanhe pelo número de protocolo.</span><a class="perg" href="${PREF_OUV.online}" target="_blank" rel="noopener">Abrir a Ouvidoria</a></li>
    <li><b>Pedido de informação (e-SIC)</b><span>Pela Lei de Acesso à Informação, a Prefeitura tem 20 dias para responder, prorrogáveis por mais 10. Use para pedir contratos, gastos e documentos.</span><a class="perg" href="${PREF_OUV.online}" target="_blank" rel="noopener">Pedir informação</a></li>
    <li><b>E-mail da Ouvidoria</b><span>${PREF_OUV.email}</span><a class="perg" href="${esc(mailto(PREF_OUV.email,'Manifestação de um morador de Arcos',corpo))}">✉ Escrever</a></li>
-   <li><b>Telefone e atendimento presencial da Ouvidoria</b><span><a href="tel:${PREF_OUV.telLink}">${PREF_OUV.tel}</a> · ${PREF_OUV.end}, ${PREF_OUV.hora}.</span></li>
    <li><b>Fale com o Prefeito</b><span>Formulário no site da Prefeitura.</span><a class="perg" href="${PREF_OUV.prefeito}" target="_blank" rel="noopener">Abrir formulário</a></li>
-  </ul>
+  </ul></details>
   <p class="small" style="margin:10px 0 0">Telefone geral da Prefeitura: <a href="tel:${PREF_OUV.geralLink}">${PREF_OUV.geral}</a>, Rua Getúlio Vargas, 228, Centro. Pela Lei 13.460/2017, a Ouvidoria tem 30 dias para responder, prorrogáveis por mais 30.</p></div>`;
 }
 function linhaDireta(){
-  return `<div class="card linha" id="linha-direta"><h3>Linha direta com os vereadores</h3><p class="small muted" style="margin:6px 0 10px">Canais oficiais da Câmara. O botão abre o seu e-mail com a mensagem começada; você completa e envia.</p>
-  <ul>${D.vereadores.map(n=>`<li><span>${esc(trat(n))}</span>${perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e gostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN,'Escrever')}</li>`).join('')}</ul>
-  <p class="small" style="margin:10px 0 0">Telefone da Câmara: <a href="tel:+553733513422">(37) 3351-3422</a>, de segunda a sexta, das 12h às 18h.<br>Sem resposta? Registre na <a href="${OUVIDORIA}">Ouvidoria da Câmara</a> (ouvidoria@camaraarcos.mg.gov.br). Pela Lei 13.460/2017, a Ouvidoria tem 30 dias para responder, prorrogáveis por mais 30.</p></div>`;
+  return `<div class="card linha" id="linha-direta"><h3>Linha direta com os vereadores</h3>
+  <a class="btn pri tel" href="tel:+553733513422">📞 Ligar para a Câmara</a>
+  <p class="small muted" style="margin:6px 0 4px">(37) 3351-3422, de segunda a sexta, das 12h às 18h. Peça para falar com o gabinete do vereador.</p>
+  <p class="small" style="margin:0 0 10px">Prefere registrar por escrito? Use a <a href="${OUVIDORIA}">Ouvidoria da Câmara</a>: ela tem 30 dias para responder, prorrogáveis por mais 30 (Lei 13.460/2017).</p>
+  <details class="sub-lista"><summary>E-mail de cada gabinete</summary><p class="small muted" style="margin:4px 0">Abre o seu e-mail com a mensagem começada.</p>
+  <ul>${D.vereadores.map(n=>`<li><span>${esc(trat(n))}</span>${perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e gostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN,'E-mail')}</li>`).join('')}</ul></details></div>`;
 }
 function boletim(n){
   const ss=D.sessoes.filter(x=>x.realizada&&x.presenca_registrada&&x.data>='2025-01-01'),pres=ss.filter(x=>x.presentes.includes(n)).length;
   const props=PR?PR.propostas.filter(p=>p.vereadores.includes(n)&&String(p.data)>='2025-01-01').length:null;
   const di=DIARIAS.find(d=>d[0]===n),dv=di?di[1]+di[2]:null;
   const txt=`${n}, na Câmara de Arcos desde a posse: presente em ${pres} de ${ss.length} reuniões${props!==null?`, ${props} propostas`:''}${dv!==null?`, ${brl.format(dv)} em diárias`:''}.`;
-  return `<div class="boletim"><p><b>Boletim:</b> ${esc(txt)}</p>${zap(`${txt} Veja como vota e o que propõe: ${SITE}#vereador=${encodeURIComponent(n)}`,'','Mandar o boletim')}${mais(perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e vi os dados oficiais do seu mandato: ${txt.replace(n+', na Câmara de Arcos desde a posse: ','desde a posse, ')}\n\nGostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN)+imgBtn('vereador',`data-n="${esc(n)}"`))}</div>`;
+  return `<div class="boletim"><p><b>Boletim:</b> ${esc(txt)}</p>${zap(`${txt} Veja como vota e o que propõe: ${SITE}#vereador=${encodeURIComponent(n)}`,'','Mandar o boletim')}${mais(`<a class="perg" href="tel:+553733513422">📞 Ligar para a Câmara</a>`+perg(n,`Pergunta de um morador de Arcos para ${trat(n)}`,`${trat(n)},\n\nSou morador(a) de Arcos e vi os dados oficiais do seu mandato: ${txt.replace(n+', na Câmara de Arcos desde a posse: ','desde a posse, ')}\n\nGostaria de perguntar:\n\n[escreva aqui a sua pergunta]`+ASSIN)+imgBtn('vereador',`data-n="${esc(n)}"`))}</div>`;
 }
 function seqUnanime(s){
   const real=D.sessoes.filter(x=>x.realizada).sort((a,b)=>b.data.localeCompare(a.data)||b.id-a.id);
@@ -621,7 +644,21 @@ function placarHTML(s,vot,divid){
   if(!vot.length) return `<h3 style="margin-bottom:12px">Como cada um votou</h3>${matriz(s)}`;
   if(divid) return `<h3 style="margin-bottom:8px">Como cada um votou</h3><p class="unan div">${divid} votaç${divid>1?'ões tiveram':'ão teve'} voto contra ou abstenção (aparece${divid>1?'m':''} primeiro).</p>${matriz(s)}`;
   const n=seqUnanime(s);
-  return `<p class="unan">${vot.length} votaç${vot.length>1?'ões':'ão'}, ninguém votou contra.${n>1?` Pela ${n}ª reunião seguida.`:''}</p><details class="votos"${ver?' open':''}><summary>Ver como cada um votou</summary>${matriz(s)}</details>`;
+  let t=0,c=0;D.sessoes.forEach(x=>{if(x.realizada&&x.data>='2025-01-01')x.itens.forEach(i=>{if(i.placar){t++;if(i.placar[1]||i.placar[2])c++}})});
+  const ctx=t?`<p class="unan-ctx">Para comparar: desde a posse, ${c} de ${t} votações (${Math.round(100*c/t)}%) tiveram algum voto contra ou abstenção.${PSTAT?` Dos projetos do prefeito já votados, ${PSTAT.ap} de ${PSTAT.v} foram aprovados.`:''}</p>`:'';
+  return `<p class="unan">${vot.length} votaç${vot.length>1?'ões':'ão'}, ninguém votou contra.${n>1?` Pela ${n}ª reunião seguida.`:''}</p>${ctx}<details class="votos"${ver?' open':''}><summary>Ver como cada um votou</summary>${matriz(s)}</details>`;
+}
+function nomeCurto(s){const m=String(s.nome).match(/^(\d+)ª\s+(\S+)/);return m?`Reunião ${m[2].toLowerCase()} nº ${m[1]} de ${s.data.slice(0,4)}`:s.nome}
+function fraseCurta(s,vot){
+  const n=D.vereadores.length,pres=s.presenca_registrada?(s.presentes.length===n?'Os 9 vereadores foram à reunião':`${s.presentes.length} de ${n} vereadores foram à reunião (faltou: ${D.vereadores.filter(x=>!s.presentes.includes(x)).join(', ')})`):'Presença não registrada';
+  const dv=vot.filter(i=>i.placar[1]||i.placar[2]).length;
+  return `${pres}. ${vot.length?`${vot.length} votaç${vot.length>1?'ões':'ão'}, ${dv?`${dv} com voto contra ou abstenção`:'ninguém votou contra'}.`:'Nenhuma votação.'}`;
+}
+function curtoTxt(t,n){t=frase(t).replace(/\s+/g,' ').trim();if(t.length<=n)return t;return t.slice(0,t.lastIndexOf(' ',n))+'…'}
+function aprovadosHTML(s){
+  const ap=s.itens.filter(i=>i.placar&&/^Aprovad/.test(i.resultado)).sort((a,b)=>(['REQ','IND'].includes(a.sigla)?1:0)-(['REQ','IND'].includes(b.sigla)?1:0));
+  if(!ap.length)return '';
+  return `<p class="sc-ap-t">O que foi aprovado:</p><ul class="sc-ap">${ap.slice(0,3).map(i=>`<li><b>${esc(POP[i.sigla]||i.sigla)}:</b> ${esc(curtoTxt(i.ementa,80))}</li>`).join('')}</ul>${ap.length>3?`<p class="sc-mais">e mais ${ap.length-3} — veja na reunião.</p>`:''}`;
 }
 function semana(){
   const real=D.sessoes.filter(x=>x.realizada).sort((a,b)=>b.data.localeCompare(a.data)||b.id-a.id),s=real[0];
@@ -629,7 +666,7 @@ function semana(){
   const vot=s.itens.filter(i=>i.placar),r=R[s.id],tit=r&&r.versao===2&&r.essencial&&r.essencial.status==='ok'?r.essencial.titulo:'';
   const prox=D.sessoes.filter(x=>!x.realizada).sort((a,b)=>a.data.localeCompare(b.data))[0];
   $('#esta-semana').innerHTML=`<p class="sc-eti">Esta semana · reunião de ${dm(s.data)}</p>
-   <p class="sc-frase">${esc(emFrase(s,vot))}</p>
+   <p class="sc-frase">${esc(fraseCurta(s,vot))}</p>${aprovadosHTML(s)}
    ${tit?`<p class="sc-video">No vídeo: <b>${esc(tit)}</b></p>`:''}
    <div class="sc-acao"><a class="btn pri" href="#sessao-${s.id}" id="sc-ver">Ver a reunião</a>${imgBtn('semana','','📷 Placar em imagem')}${CANAL?`<a class="zap" href="${esc(CANAL)}" target="_blank" rel="noopener">Seguir no WhatsApp</a>`:''}</div>
    <p class="sc-rod">Toda terça tem placar novo${prox?` · próxima reunião: ${dLonga(prox.data)}`:''}. Dados oficiais · atualizado em ${dLonga(D.gerado_em)}.</p>`;
@@ -655,8 +692,8 @@ function render(){
   const contraMaioria=ver?meus.filter(i=>{const v=i.votos[ver];const maj=i.placar[0]>=i.placar[1]?'S':'N';return (v==='S'||v==='N')&&v!==maj}):[];
   $('#main').innerHTML=`<div class="wrap">
   <div class="cab"><div><p class="muted small" style="margin:0 0 6px">${esc(s.tipo)} · ${s.realizada?'reunião realizada':'próxima reunião'}</p>
-  <h2>${dLonga(s.data)}</h2><p class="muted" style="margin:8px 0 0">${esc(s.nome)}</p></div>
-  <div class="links">${zap(msgSessao(s,vot,divid))}${mais(`${s.video?`<a class="btn" href="${esc(s.video)}" target="_blank" rel="noopener">Vídeo no YouTube</a>`:''}${s.ata?`<a class="btn" href="${esc(s.ata)}">Ata (PDF)</a>`:''}<a class="btn" href="${esc(s.url)}">Sessão no SAPL</a>`)}</div></div>
+  <h2>${dLonga(s.data)}</h2><p class="muted" style="margin:8px 0 0" title="${esc(s.nome)}">${esc(nomeCurto(s))}</p></div>
+  <div class="links">${zap(msgSessao(s,vot,divid))}${mais(`${s.video?`<a class="btn" href="${esc(s.video)}" target="_blank" rel="noopener">Vídeo no YouTube</a>`:''}${s.ata?`<a class="btn" href="${esc(s.ata)}">Ata (PDF)</a>`:''}<a class="btn" href="${esc(s.url)}">Página oficial da reunião</a>`)}</div></div>
   <p class="em-frase"><b>Em uma frase:</b> ${esc(emFrase(s,vot))}</p>
   ${s.realizada?`<div class="nums"><div><b>${s.presentes.length||'—'}<span class="muted" style="font-size:.5em"> / ${D.vereadores.length}</span></b><span>vereadores presentes</span></div><div><b>${vot.length}</b><span>votações</span></div><div><b>${apr}</b><span>aprovadas${rej?` · ${rej} rejeitada${rej>1?'s':''}`:''}</span></div><div><b>${divid}</b><span>com voto contrário ou abstenção</span></div></div>${CUSTO_SESSAO?`<p class="custo-s">Cada reunião da Câmara custa em média <b>${brl.format(CUSTO_SESSAO)}</b> ao contribuinte.</p>`:''}
   ${s.presenca_registrada?`<ul class="pres" aria-label="Presença">${D.vereadores.map(n=>`<li class="${s.presentes.includes(n)?'':'aus'}">${esc(n)}${s.presentes.includes(n)?'':' · ausente'}</li>`).join('')}</ul>`:`<p class="muted">Presença não registrada no SAPL para esta sessão.</p>`}
@@ -667,7 +704,7 @@ function render(){
     ${prox&&prox.id!==s.id?`<div class="card"><p class="muted small" style="margin:0">Próxima reunião</p><h3 style="margin-top:4px"><a href="#sessao-${prox.id}">${dLonga(prox.data)}</a></h3><p class="small muted" style="margin:6px 0 0">${prox.itens.length} matérias na pauta</p><ol>${prox.itens.slice(0,5).map(i=>`<li>${esc(curto(i))} <span class="muted">— ${esc(i.ementa.slice(0,90))}${i.ementa.length>90?'…':''}</span></li>`).join('')}</ol></div>`:''}
     ${linhaDireta()}
     ${linhaPrefeitura()}
-    <details class="card"><summary><h3>Como ler</h3></summary><p class="small" style="margin:8px 0 0">Os votos vêm do painel eletrônico registrado no SAPL. Matérias “só lidas” não são votadas. Votações divididas aparecem primeiro na tabela. O “português claro” segue frases fixas para cada tipo de assunto, iguais para todos os autores; o texto oficial está sempre ao lado.</p></details>
+    <details class="card"><summary><h3>Como ler</h3></summary><p class="small" style="margin:8px 0 0">Os votos vêm do painel eletrônico, registrados no sistema oficial da Câmara (SAPL). Matérias “só lidas” não são votadas. Votações divididas aparecem primeiro na tabela. O “português claro” segue frases fixas para cada tipo de assunto, iguais para todos os autores; o texto oficial está sempre ao lado.</p></details>
     <details class="card dic"><summary><h3>Dicionário do contribuinte</h3></summary><dl>
       <dt>Requerimento</dt><dd>Pedido formal de um vereador à Prefeitura: uma obra, um conserto ou uma informação.</dd>
       <dt>Indicação</dt><dd>Sugestão de um vereador ao prefeito. Ele não é obrigado a atender.</dd>
@@ -678,7 +715,7 @@ function render(){
       <dt>Quórum</dt><dd>Número mínimo de votos ou de vereadores presentes para valer.</dd>
       <dt>Expediente e Ordem do Dia</dt><dd>As duas partes da reunião: a abertura, com leituras e pedidos, e as votações principais.</dd>
       <dt>Abstenção</dt><dd>O vereador estava lá, mas não votou nem sim nem não.</dd>
-      <dt>⚠ Conta pro contribuinte</dt><dd>Opinião deste site, com regra fixa, igual para qualquer prefeito. Marca projetos do Executivo cuja ementa fala em: operação de crédito, empréstimo ou financiamento (<b>mais dívida</b>); limite percentual para créditos (<b>gasta mais sem pedir à Câmara</b>); criar ou aumentar taxa, tributo, imposto ou tarifa (<b>imposto ou taxa a mais</b>); gratificação, abono ou criação de cargos (<b>mais bônus e cargos</b>); subvenção, auxílio ou contribuição a entidades (<b>dinheiro público para entidades</b>).</dd>
+      <dt>⚠ Conta pro contribuinte</dt><dd>Opinião deste site, com regra fixa, igual para qualquer prefeito. Marca projetos do Executivo cuja ementa fala em: operação de crédito, empréstimo ou financiamento (<b>mais dívida</b>); limite percentual para créditos (<b>gasta mais sem pedir à Câmara</b>); criar ou aumentar taxa, tributo, imposto ou tarifa (<b>imposto ou taxa a mais</b>); gratificação, abono ou criação de cargos (<b>mais bônus e cargos</b>). Repasses a entidades aparecem com ℹ, só como informação, sem julgamento.</dd>
     </dl></details>
   </aside></div>
   <h3 style="margin:36px 0 12px">Pauta completa (${s.itens.length} itens)</h3>${pauta(s)}
@@ -724,7 +761,7 @@ function renderPropostas(){
   const comp=(lista)=>lista.map(v=>{const ys=filtradas(v);return `<tr><td><button data-aut="${esc(v)}">${esc(v)}</button></td>${ORDEM.map(g=>`<td>${ys.filter(p=>p.grupo===g).length}</td>`).join('')}<td><b>${ys.length}</b></td></tr>`}).join('');
   $('#main').innerHTML=`<div class="wrap">
   <h2>O que cada um propõe, em grupos</h2>
-  <p class="muted" style="max-width:70ch">As ${PR.propostas.length.toLocaleString('pt-BR')} proposições registradas no SAPL (de agosto de 2023 até hoje) separadas em cinco grupos. A mesma regra vale para todos os autores: ela só olha o tipo oficial da proposição e o texto da ementa, nunca quem assinou. <a href="#regra">Veja a regra</a>.</p>
+  <p class="muted" style="max-width:70ch">As ${PR.propostas.length.toLocaleString('pt-BR')} proposições registradas no sistema oficial da Câmara (SAPL), de agosto de 2023 até hoje, separadas em cinco grupos. A mesma regra vale para todos os autores: ela só olha o tipo oficial da proposição e o texto da ementa, nunca quem assinou. <a href="#regra">Veja a regra</a>.</p>
   <div class="filtros">
     <label class="filtro" for="f-aut">Autor<select id="f-aut"><option value="">Todos</option>
       <optgroup label="Vereadores atuais (2025–2028)">${PR.vereadores20.map(v=>`<option${v===fAut?' selected':''}>${esc(v)}</option>`).join('')}</optgroup>
@@ -805,7 +842,7 @@ function renderRuas(){
   <div class="chips" aria-label="Lugares com mais pedidos">${LC.lugares.slice(0,14).map(l=>`<button type="button" data-lugar="${esc(l.nome)}">${esc(l.nome)}<b>${l.pedidos}</b></button>`).join('')}</div>
   ${corpo}
   <details class="regra" style="margin-top:40px;max-width:78ch"><summary><h3>Como os lugares foram encontrados</h3></summary>
-  <p class="small">Lemos a ementa e o texto completo (PDF) de ${LC.pedidos.length} requerimentos e indicações publicados no SAPL e marcamos todo trecho que começa com Rua, Avenida, Travessa, Praça, Bairro, Comunidade, Distrito, Residencial, Loteamento, Estrada, Rodovia ou Vila seguido de um nome. O endereço da própria Câmara, que aparece no cabeçalho dos documentos, é ignorado. ${LC.pedidos.filter(p=>p.locais.length).length} pedidos citam algum lugar; os outros falam da cidade toda ou de um lugar sem esses nomes (por exemplo, “estrada do Rastro de São Pedro”) e só aparecem pela busca na ementa.</p>
+  <p class="small">Lemos a ementa e o texto completo (PDF) de ${LC.pedidos.length} requerimentos e indicações publicados no sistema oficial da Câmara (SAPL) e marcamos todo trecho que começa com Rua, Avenida, Travessa, Praça, Bairro, Comunidade, Distrito, Residencial, Loteamento, Estrada, Rodovia ou Vila seguido de um nome. O endereço da própria Câmara, que aparece no cabeçalho dos documentos, é ignorado. ${LC.pedidos.filter(p=>p.locais.length).length} pedidos citam algum lugar; os outros falam da cidade toda ou de um lugar sem esses nomes (por exemplo, “estrada do Rastro de São Pedro”) e só aparecem pela busca na ementa.</p>
   <p class="small">O tipo de pedido (limpeza, asfalto, iluminação, trânsito…) é definido pelas palavras da ementa, com a mesma regra para todos os autores. Perguntas à Prefeitura não entram na contagem de repetição. Quando o lugar aparece só no corpo do texto, e não na ementa, o pedido traz a marca “local citado só no texto”: a ligação pode ser mais fraca, como uma referência de passagem.</p></details>
   </div>`;
 }
@@ -817,6 +854,7 @@ function init(){
   const nSess=D.sessoes.filter(x=>x.realizada&&x.data>='2025-01-01').length;
   if(nSess){CUSTO_SESSAO=despesasAte(Date.now())/nSess;$('#custo-sessao').textContent=`R$ ${(CUSTO_SESSAO/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})} mil`;}
   semana();
+  if(LC) $('#rua-lista').innerHTML=LC.lugares.map(l=>`<option value="${esc(l.nome)}">`).join('');
   prefeito();
   render();
 }

@@ -66,6 +66,8 @@ header.band{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .meu .perg{min-height:28px;padding:0 8px;font-size:12px;border-radius:999px;border-width:1.5px;margin-left:4px}
 .linha ul{list-style:none;margin:0;padding:0}.linha li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .linha li .perg{min-height:32px;padding:0 10px;font-size:13px}
+.morador{margin:12px 0 0;font-size:15px}.morador b{font-size:17px;font-variant-numeric:tabular-nums}.morador span{opacity:.8;font-size:13px}
+.em-frase{margin:0 0 18px;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--laranja) 12%,var(--bg));font-size:16.5px;line-height:1.5}
 .dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .prefeito{margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-left:5px solid var(--laranja);border-radius:10px;max-width:760px}
 .prefeito h2{font:600 16px Inter,sans-serif;margin:0 0 4px}
@@ -251,6 +253,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="eti"><span class="aovivo"><i aria-hidden="true"></i>Ao vivo</span> Todas as despesas da Câmara desde a posse</p>
       <p class="valor menor"><span id="contador-despesas" aria-live="off">R$ 0,00</span></p>
       <p class="creditos" id="custo-sessao" hidden></p>
+      <p class="morador">Por morador: <b>R$ 103,61</b> em 2025 <span>(R$ 4.522.956,66 pagos pela Câmara ÷ 43.653 moradores, estimativa IBGE 2025)</span></p>
     </div>
     <div class="bloco prefeitura">
       <h2>Prefeitura de Arcos</h2>
@@ -258,6 +261,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="valor"><span id="contador-arrec" aria-live="off">R$ 0,00</span></p>
       <p class="eti"><span class="aovivo"><i aria-hidden="true"></i>Ao vivo</span> Gastos pagos desde a posse</p>
       <p class="valor menor"><span id="contador-gastos" aria-live="off">R$ 0,00</span></p>
+      <p class="morador">Por morador, em 2025: arrecadou <b>R$ 6.315,78</b> e gastou <b>R$ 4.921,79</b> <span>(÷ 43.653 moradores, IBGE; a arrecadação inclui repasses do Estado e da União, que também são imposto)</span></p>
       <p class="creditos">Aumento do orçamento durante o ano <span>(créditos adicionais)</span>: <b>R$ 109.269.162,63</b> desde a posse <span>(2025: R$ 56.208.600,21 · 2026 até 23/11: R$ 53.060.562,42)</span></p>
     </div>
   </div>
@@ -273,6 +277,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
 <nav class="semanas" id="semanas" aria-label="Sessões"></nav>
 <main id="main" class="band"><div class="wrap"><p class="muted">Carregando dados da Câmara…</p></div></main>
 <footer class="band"><div class="wrap">
+  <p style="margin:0 0 12px"><b>Ajude a espalhar:</b> <a href="cartaz.html">cartaz com QR code para imprimir (A4)</a>.</p>
   Fonte: <a href="https://sapl.arcos.mg.leg.br/">SAPL — Câmara Municipal de Arcos</a>. Contador de salário: estimativa de 9 vereadores × (12 salários + 13º + 1/3 de férias) por ano desde 1º/1/2025, com subsídio de R$ 5.740,52 em 2025 (<a href="https://sapl.arcos.mg.leg.br/media/sapl/public/normajuridica/2023/3434/resolucao_901.pdf">Resolução 901/2023</a>) e R$ 5.964,40 em 2026 (<a href="https://sapl.arcos.mg.leg.br/media/sapl/public/normajuridica/2026/4726/resolucao_916.pdf">Resolução 916/2026</a>), repartido por igual a cada segundo do ano; não considera descontos por faltas. O valor efetivamente pago a cada vereador aparece no portal de transparência da Câmara. Contador de despesas: total pago pela Câmara Municipal (unidade gestora Câmara, despesa orçamentária) no <a href="https://webapp1-arcos.cidade360.cloud/pronimtb/">portal da transparência de Arcos</a>: R$ 4.522.956,66 em 2025 e R$ 4.448.474,66 em 2026 até 21/11/2026; depois dessa data o contador avança pela média diária de 2026 até a próxima atualização. Diárias: valores pagos a cada vereador no mesmo portal (Despesas › Diárias/Passagens/Adiantamento de Viagem), em 2025 e em 2026 até 21/11; nenhum vereador recebeu passagens ou adiantamento de viagem no período, e não há outros pagamentos da Câmara em nome de vereadores além das diárias (dados em Creative Commons 4.0, Atribuição-CompartilhaIgual). Contadores da Prefeitura: arrecadação bruta (Receitas › Arrecadação por Natureza, entidade Prefeitura, consolidado) de R$ 275.702.925,07 em 2025 e R$ 240.614.547,28 em 2026 até 23/11/2026; gastos pagos da Prefeitura e da Fundação Municipal de Saúde, sem a Câmara (Despesas › Classificação Institucional), de R$ 214.850.752,37 em 2025 e R$ 190.747.645,60 em 2026 até 23/11/2026; depois dessa data os contadores avançam pela média diária de 2026. A arrecadação bruta inclui a parte que vai para o Fundeb. Créditos adicionais: soma da coluna “Créditos Adicionais/Reduções” do mesmo relatório (Prefeitura e Fundação de Saúde), isto é, o quanto o orçamento autorizado aumentou por decretos e leis durante o ano. “Não votou” costuma ser o presidente da sessão, que só vota para desempatar. O SAPL não registra justificativas de ausência. Resumos de vídeo, quando houver, são gerados das legendas automáticas da transmissão e não substituem a ata.
 </div></footer>
 <script>
@@ -376,6 +381,23 @@ function pauta(s){
     const c=claro(i);return `<tr><td>${esc(FASE[i.fase]||i.fase)}</td><td>${POPLONGO[i.sigla]?`<span class="pop">${esc(POPLONGO[i.sigla])}</span>`:''}${selo(alerta(i.sigla,i.ementa,['PLOE','PLCE'].includes(i.sigla)))}<a href="${esc(i.url)}">${esc(i.materia)}</a><span class="em">${esc(i.ementa)}</span>${c?`<span class="claro"><b>Em português claro:</b> ${esc(c)}</span>`:''}</td><td>${esc(i.autores)}</td><td class="r"><span class="res ${esc(i.resultado)}">${esc(txtRes(i.resultado)||'—')}</span>${i.placar?`<div class="small muted">${i.placar[0]} sim · ${i.placar[1]} não · ${i.placar[2]} abst.</div>`:''}${ver&&i.votos?`<div class="meu">${esc(ver)}: <b>${mv?NOME[mv]:'ausente'}</b>${mv&&mv!=='-'?` ${perg(ver,`Seu voto: ${i.materia}`,`${trat(ver)},\n\nNa reunião da Câmara de ${dm(s.data)}/${s.data.slice(0,4)}, você votou ${NOME[mv].toUpperCase()} em: ${i.materia} — ${frase(i.ementa)}\nResultado: ${txtRes(i.resultado)}${i.placar?` (${i.placar[0]} sim, ${i.placar[1]} não, ${i.placar[2]} abstenções)`:''}.\n\nGostaria de entender por que você votou assim.`+ASSIN,'perguntar por quê')}`:''}</div>`:''}</td></tr>`}).join('')}</tbody></table>`;
 }
 
+function emFrase(s,vot){
+  if(!s.realizada){return `Próxima reunião: ${s.itens.length} matéria${s.itens.length===1?'':'s'} na pauta${s.itens.some(i=>alerta(i.sigla,i.ementa,['PLOE','PLCE'].includes(i.sigla)))?', com pedido do prefeito marcado como “Conta pro contribuinte”':''}.`}
+  const pres=s.presenca_registrada?(s.presentes.length===D.vereadores.length?'Todos os 9 vereadores presentes':`${s.presentes.length} de ${D.vereadores.length} vereadores presentes (${(a=>`${a.length>1?'faltaram':'faltou'}: ${a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0]}`)(D.vereadores.filter(n=>!s.presentes.includes(n)))})`):'Presença não registrada';
+  const cont={};vot.forEach(i=>{const k=POP[i.sigla]||i.sigla;cont[k]=(cont[k]||0)+1});
+  const PL={'Pedido':'pedidos','Sugestão':'sugestões','Decreto da Câmara':'decretos da Câmara','Lei complementar do prefeito':'leis complementares do prefeito','Lei do prefeito':'leis do prefeito','Lei de vereador':'leis de vereador','Lei complementar de vereador':'leis complementares de vereador','Regra da Câmara':'regras da Câmara','Veto do prefeito':'vetos do prefeito','Mudança na Lei Orgânica':'mudanças na Lei Orgânica','Emenda':'emendas','Emenda de verba':'emendas de verba','Substitutivo':'substitutivos','Destaque':'destaques'};
+  const tipos=Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${n} ${n>1?(PL[k]||k.toLowerCase()):k.charAt(0).toLowerCase()+k.slice(1)}`);
+  const lista=tipos.length>1?tipos.slice(0,-1).join(', ')+' e '+tipos.at(-1):(tipos[0]||'');
+  const div=vot.filter(i=>i.placar[1]||i.placar[2]),rej=vot.filter(i=>/^Rejeitada/.test(i.resultado));
+  const al=s.itens.filter(i=>alerta(i.sigla,i.ementa,['PLOE','PLCE'].includes(i.sigla)));
+  let f=`${pres}. ${vot.length?`${vot.length} votaç${vot.length===1?'ão':'ões'} (${lista})`:'Nenhuma votação'}`;
+  if(vot.length) f+= div.length?`; ${div.length===1?'só uma teve':div.length+' tiveram'} voto contra ou abstenção: ${div.map(i=>`${curto(i)} (${i.placar[0]} a ${i.placar[1]})`).join(', ')}`:`, ${vot.length===1?'aprovada':'todas'} sem nenhum voto contra`;
+  const vet=rej.filter(i=>i.sigla==='RV'),rj=rej.filter(i=>i.sigla!=='RV');
+  if(vet.length) f+=`. Veto derrubado: ${vet.map(curto).join(', ')}`;
+  if(rj.length) f+=`. Rejeitad${rj.length>1?'as':'a'}: ${rj.map(curto).join(', ')}`;
+  if(al.length) f+=`. ⚠ Conta pro contribuinte: ${al.map(i=>`${curto(i)} (${alerta(i.sigla,i.ementa,true)})`).join(', ')}`;
+  return f+'.';
+}
 function msgSessao(s,vot,divid){
   if(!s.realizada) return `Próxima reunião da Câmara de Arcos: ${dm(s.data)}, com ${s.itens.length} matérias na pauta. Veja o que vai ser votado: ${SITE}#sessao-${s.id}`;
   const aus=s.presenca_registrada?D.vereadores.filter(n=>!s.presentes.includes(n)):[];
@@ -423,6 +445,7 @@ function render(){
   <div class="cab"><div><p class="muted small" style="margin:0 0 6px">${esc(s.tipo)} · ${s.realizada?'reunião realizada':'próxima reunião'}</p>
   <h2>${dLonga(s.data)}</h2><p class="muted" style="margin:8px 0 0">${esc(s.nome)}</p></div>
   <div class="links">${s.video?`<a class="btn pri" href="${esc(s.video)}">Vídeo no YouTube</a>`:''}${s.ata?`<a class="btn" href="${esc(s.ata)}">Ata (PDF)</a>`:''}<a class="btn" href="${esc(s.url)}">Sessão no SAPL</a>${zap(msgSessao(s,vot,divid))}</div></div>
+  <p class="em-frase"><b>Em uma frase:</b> ${esc(emFrase(s,vot))}</p>
   ${s.realizada?`<div class="nums"><div><b>${s.presentes.length||'—'}<span class="muted" style="font-size:.5em"> / ${D.vereadores.length}</span></b><span>vereadores presentes</span></div><div><b>${vot.length}</b><span>votações</span></div><div><b>${apr}</b><span>aprovadas${rej?` · ${rej} rejeitada${rej>1?'s':''}`:''}</span></div><div><b>${divid}</b><span>com voto contrário ou abstenção</span></div></div>${CUSTO_SESSAO?`<p class="custo-s">Cada reunião da Câmara custa em média <b>${brl.format(CUSTO_SESSAO)}</b> ao contribuinte.</p>`:''}
   ${s.presenca_registrada?`<ul class="pres" aria-label="Presença">${D.vereadores.map(n=>`<li class="${s.presentes.includes(n)?'':'aus'}">${esc(n)}${s.presentes.includes(n)?'':' · ausente'}</li>`).join('')}</ul>`:`<p class="muted">Presença não registrada no SAPL para esta sessão.</p>`}
   ${ver?`<p style="margin:16px 0 0"><b>${esc(ver)}</b> ${s.presentes.includes(ver)?'esteve presente':'não consta como presente'}${meus.length?`, votou em ${meus.filter(i=>i.votos[ver]!=='-').length} de ${vot.length} votações`:''}${contraMaioria.length?` e votou contra a maioria em ${contraMaioria.length}: ${contraMaioria.map(i=>esc(curto(i))).join(', ')}`:''}.</p>`:''}`:''}${ver?boletim(ver):''}

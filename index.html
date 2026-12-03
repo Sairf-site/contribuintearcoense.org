@@ -36,6 +36,11 @@ header.band{padding-bottom:16px;border-bottom:1px solid var(--line)}
 .top .lema span{color:var(--acc)}
 .top .sublema{margin:10px 0 0;font-size:17px}
 .top .indep{margin:12px 0 0}
+.pop{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--laranja) 16%,var(--bg));color:var(--ink);margin:0 6px 3px 0}
+.pauta .pop{display:table;margin:0 0 4px}
+.claro{display:block;margin-top:6px;font-size:14px;padding:6px 10px;border-left:3px solid var(--laranja);background:var(--panel)}
+.custo-s{margin:-8px 0 14px;font-size:15px}
+.dic dl{margin:8px 0 0;font-size:14px}.dic dt{font-weight:600;margin-top:10px}.dic dd{margin:2px 0 0;color:var(--soft)}
 .rua-topo{margin:18px 0 0;max-width:620px}
 .rua-topo label{display:block;font-weight:600;font-size:15.5px;margin-bottom:6px}
 .rua-topo div{display:flex;gap:8px}
@@ -206,6 +211,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="valor"><span id="contador" aria-live="off">R$ 0,00</span></p>
       <p class="eti"><span class="aovivo"><i aria-hidden="true"></i>Ao vivo</span> Todas as despesas da Câmara desde a posse</p>
       <p class="valor menor"><span id="contador-despesas" aria-live="off">R$ 0,00</span></p>
+      <p class="creditos" id="custo-sessao" hidden></p>
     </div>
     <div class="bloco prefeitura">
       <h2>Prefeitura de Arcos</h2>
@@ -213,7 +219,7 @@ table.pauta{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;pa
       <p class="valor"><span id="contador-arrec" aria-live="off">R$ 0,00</span></p>
       <p class="eti"><span class="aovivo"><i aria-hidden="true"></i>Ao vivo</span> Gastos pagos desde a posse</p>
       <p class="valor menor"><span id="contador-gastos" aria-live="off">R$ 0,00</span></p>
-      <p class="creditos">Créditos adicionais ao orçamento: <b>R$ 109.269.162,63</b> desde a posse <span>(2025: R$ 56.208.600,21 · 2026 até 23/11: R$ 53.060.562,42)</span></p>
+      <p class="creditos">Aumento do orçamento durante o ano <span>(créditos adicionais)</span>: <b>R$ 109.269.162,63</b> desde a posse <span>(2025: R$ 56.208.600,21 · 2026 até 23/11: R$ 53.060.562,42)</span></p>
     </div>
   </div>
 </section>
@@ -238,10 +244,35 @@ const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 const dLonga=d=>{const [a,m,dd]=d.split('-');return `${+dd} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]} de ${a}`};
 const dCurta=d=>{const [a,m,dd]=d.split('-');return `${+dd} ${MES[m-1]} ${a.slice(2)}`};
 const NOME={S:'Sim',N:'Não',A:'Abstenção','-':'Não votou'};
-let D,R={},ver='';
+let D,R={},ver='',CUSTO_SESSAO=0;
 try{ver=localStorage.getItem('ver')||''}catch(e){}
 
-function curto(i){return (i.sigla||'')+' '+(i.materia.match(/nº\s*(.+)$/)||[,''])[1]}
+// Juridiquês traduzido: nome popular de cada tipo oficial (o nome oficial continua no link e na dica)
+const POP={REQ:'Pedido',IND:'Sugestão',PDL:'Decreto da Câmara',PLCE:'Lei complementar do prefeito',PLOE:'Lei do prefeito',PLOL:'Lei de vereador',PLCL:'Lei complementar de vereador',PRE:'Regra da Câmara',RV:'Veto do prefeito',PELO:'Mudança na Lei Orgânica',Em:'Emenda',EPL:'Emenda',ES:'Emenda',EMD:'Emenda de verba',PLS:'Substitutivo',DEST:'Destaque','DEST.':'Destaque'};
+const POPLONGO={REQ:'Pedido à Prefeitura (requerimento)',IND:'Sugestão à Prefeitura (indicação)',PDL:'Decreto da Câmara, quase sempre homenagem (decreto legislativo)',PLCE:'Lei do prefeito que mexe em regras maiores, como orçamento e tributos (lei complementar)',PLOE:'Lei proposta pelo prefeito',PLOL:'Lei proposta por vereador',PLCL:'Lei complementar proposta por vereador',PRE:'Regra interna da Câmara (resolução)',RV:'Veto: o prefeito barrou um projeto aprovado',PELO:'Mudança na Lei Orgânica, a “constituição” da cidade',Em:'Mudança num projeto (emenda)',EPL:'Mudança num projeto (emenda)',ES:'Mudança num projeto (emenda)',EMD:'Emenda de vereador que destina verba do orçamento (emenda impositiva)',PLS:'Texto que substitui um projeto (substitutivo)',DEST:'Votação separada de um trecho (destaque)','DEST.':'Votação separada de um trecho (destaque)'};
+const FASE={'Expediente':'Abertura (expediente)','Ordem do Dia':'Votações principais (ordem do dia)'};
+const RES={'Matéria lida':'Só lida, sem votação','Rejeitada devido ao quórum insuficiente':'Rejeitada: não teve o mínimo de votos (quórum)','Aprovada por maioria absoluta':'Aprovada por mais da metade dos 9 (maioria absoluta)'};
+const txtRes=r=>RES[r]||r;
+// “Em português claro”: frases fixas por palavra da ementa; a mesma regra vale para todos
+const CLARO=[
+ [/credito adicional suplementar|credito suplementar/,'O prefeito pede para colocar mais dinheiro numa área do orçamento, tirando de outra área ou de sobra de arrecadação.'],
+ [/credito adicional especial|credito especial/,'O prefeito pede para criar no orçamento um gasto que não estava previsto.'],
+ [/operacao de credito|emprestimo|financiamento/,'Autoriza a Prefeitura a pegar dinheiro emprestado. Quem paga os juros é o orçamento da cidade.'],
+ [/utilidade publica/,'Reconhece uma entidade como de utilidade pública, o que facilita receber verba e firmar convênios com o poder público.'],
+ [/cidada[o]? honorari|cidadao honorari|cidada honorari/,'Homenagem: título de cidadão de Arcos.'],
+ [/denomina/,'Dá nome a uma rua, praça ou prédio público.'],
+ [/medalha|honra ao merito|mocao honrosa|aplausos|honraria/,'Homenagem.'],
+ [/diretrizes orcamentarias|\bldo\b/,'Regras para montar o orçamento do ano seguinte (LDO).'],
+ [/orcamento anual|\bloa\b|estima a receita e fixa a despesa/,'O orçamento da cidade para o ano: quanto deve entrar e onde pode ser gasto (LOA).'],
+ [/plano plurianual|\bppa\b/,'O plano de gastos da cidade para quatro anos (PPA).'],
+ [/revisao geral anual|reajuste salarial|reajuste d[oe]s? (vencimentos|subsidios|salarios)/,'Aumento de salário de servidores ou de agentes públicos.'],
+];
+const nrmE=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const PROJ=new Set(['PLOE','PLCE','PLOL','PLCL','PDL','PRE','PELO','PLS']);
+function claro(i){const e=nrmE(i.ementa);if(i.sigla==='RV')return 'O prefeito barrou um projeto aprovado. A Câmara decide se mantém ou derruba o veto.';
+ if(!PROJ.has(i.sigla)) return '';
+ for(const [re,t] of CLARO) if(re.test(e)) return t; return ''}
+function curto(i){return (POP[i.sigla]||i.sigla||'')+' '+(i.materia.match(/nº\s*(.+)$/)||[,''])[1]}
 
 function matriz(s){
   const vs=s.itens.filter(i=>i.votos&&Object.keys(i.votos).length);
@@ -249,10 +280,10 @@ function matriz(s){
   const div=i=>{const v=Object.values(i.votos).filter(x=>x!=='-');return new Set(v).size>1};
   vs.sort((a,b)=>div(b)-div(a));
   const head=D.vereadores.map(n=>`<th scope="col" class="${n===ver?'hl':''}">${esc(n)}</th>`).join('');
-  const rows=vs.map(i=>`<tr class="${div(i)?'div':''}"><th scope="row" class="m">${esc(curto(i))} <span class="res ${esc(i.resultado)}">· ${esc(i.resultado)}</span><small title="${esc(i.ementa)}">${esc(i.ementa)}</small></th>${
+  const rows=vs.map(i=>`<tr class="${div(i)?'div':''}"><th scope="row" class="m"><span title="${esc(i.materia)}">${esc(curto(i))}</span> <span class="res ${esc(i.resultado)}">· ${esc(txtRes(i.resultado))}</span><small title="${esc(i.ementa)}">${esc(i.ementa)}</small></th>${
     D.vereadores.map(n=>{const v=i.votos[n];return `<td class="${n===ver?'hl':''}">${v?`<span class="v ${v==='-'?'x':v}" title="${esc(n)}: ${NOME[v]||v}">${v==='-'?'–':v}</span>`:'<span class="muted small">aus.</span>'}</td>`}).join('')}</tr>`).join('');
   return `<div class="matriz"><table><thead><tr><th class="m" scope="col">Matéria votada</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="leg"><span><i class="v S">S</i>Sim</span><span><i class="v N">N</i>Não</span><span><i class="v A">A</i>Abstenção</span><span><i class="v x">–</i>Não votou</span><span>Linha marcada em vermelho: votação dividida</span></div>`;
+  <div class="leg"><span><i class="v S">S</i>Sim</span><span><i class="v N">N</i>Não</span><span><i class="v A">A</i>Abstenção (não votou nem sim nem não)</span><span><i class="v x">–</i>Não votou</span><span>Linha marcada em vermelho: votação dividida</span></div>`;
 }
 
 function resumo(s){
@@ -268,7 +299,7 @@ function pauta(s){
   if(!s.itens.length) return `<div class="vazio">Pauta ainda não publicada no SAPL.</div>`;
   return `<table class="pauta stack"><thead><tr><th>Fase</th><th>Matéria</th><th>Autoria</th><th>Resultado</th></tr></thead><tbody>${
     s.itens.map(i=>{const mv=ver&&i.votos?i.votos[ver]:null;
-    return `<tr><td>${esc(i.fase)}</td><td><a href="${esc(i.url)}">${esc(i.materia)}</a><span class="em">${esc(i.ementa)}</span></td><td>${esc(i.autores)}</td><td class="r"><span class="res ${esc(i.resultado)}">${esc(i.resultado||'—')}</span>${i.placar?`<div class="small muted">${i.placar[0]} sim · ${i.placar[1]} não · ${i.placar[2]} abst.</div>`:''}${ver&&i.votos?`<div class="meu">${esc(ver)}: <b>${mv?NOME[mv]:'ausente'}</b></div>`:''}</td></tr>`}).join('')}</tbody></table>`;
+    const c=claro(i);return `<tr><td>${esc(FASE[i.fase]||i.fase)}</td><td>${POPLONGO[i.sigla]?`<span class="pop">${esc(POPLONGO[i.sigla])}</span>`:''}<a href="${esc(i.url)}">${esc(i.materia)}</a><span class="em">${esc(i.ementa)}</span>${c?`<span class="claro"><b>Em português claro:</b> ${esc(c)}</span>`:''}</td><td>${esc(i.autores)}</td><td class="r"><span class="res ${esc(i.resultado)}">${esc(txtRes(i.resultado)||'—')}</span>${i.placar?`<div class="small muted">${i.placar[0]} sim · ${i.placar[1]} não · ${i.placar[2]} abst.</div>`:''}${ver&&i.votos?`<div class="meu">${esc(ver)}: <b>${mv?NOME[mv]:'ausente'}</b></div>`:''}</td></tr>`}).join('')}</tbody></table>`;
 }
 
 function render(){
@@ -291,14 +322,25 @@ function render(){
   <div class="cab"><div><p class="muted small" style="margin:0 0 6px">${esc(s.tipo)} · ${s.realizada?'reunião realizada':'próxima reunião'}</p>
   <h2>${dLonga(s.data)}</h2><p class="muted" style="margin:8px 0 0">${esc(s.nome)}</p></div>
   <div class="links">${s.video?`<a class="btn pri" href="${esc(s.video)}">Vídeo no YouTube</a>`:''}${s.ata?`<a class="btn" href="${esc(s.ata)}">Ata (PDF)</a>`:''}<a class="btn" href="${esc(s.url)}">Sessão no SAPL</a></div></div>
-  ${s.realizada?`<div class="nums"><div><b>${s.presentes.length||'—'}<span class="muted" style="font-size:.5em"> / ${D.vereadores.length}</span></b><span>vereadores presentes</span></div><div><b>${vot.length}</b><span>votações</span></div><div><b>${apr}</b><span>aprovadas${rej?` · ${rej} rejeitada${rej>1?'s':''}`:''}</span></div><div><b>${divid}</b><span>com voto contrário ou abstenção</span></div></div>
+  ${s.realizada?`<div class="nums"><div><b>${s.presentes.length||'—'}<span class="muted" style="font-size:.5em"> / ${D.vereadores.length}</span></b><span>vereadores presentes</span></div><div><b>${vot.length}</b><span>votações</span></div><div><b>${apr}</b><span>aprovadas${rej?` · ${rej} rejeitada${rej>1?'s':''}`:''}</span></div><div><b>${divid}</b><span>com voto contrário ou abstenção</span></div></div>${CUSTO_SESSAO?`<p class="custo-s">Cada reunião da Câmara custa em média <b>${brl.format(CUSTO_SESSAO)}</b> ao contribuinte.</p>`:''}
   ${s.presenca_registrada?`<ul class="pres" aria-label="Presença">${D.vereadores.map(n=>`<li class="${s.presentes.includes(n)?'':'aus'}">${esc(n)}${s.presentes.includes(n)?'':' · ausente'}</li>`).join('')}</ul>`:`<p class="muted">Presença não registrada no SAPL para esta sessão.</p>`}
   ${ver?`<p style="margin:16px 0 0"><b>${esc(ver)}</b> ${s.presentes.includes(ver)?'esteve presente':'não consta como presente'}${meus.length?`, votou em ${meus.filter(i=>i.votos[ver]!=='-').length} de ${vot.length} votações`:''}${contraMaioria.length?` e votou contra a maioria em ${contraMaioria.length}: ${contraMaioria.map(i=>esc(curto(i))).join(', ')}`:''}.</p>`:''}`:''}
   <div class="grade" style="margin-top:28px"><section>
     ${s.realizada?`<h3 style="margin-bottom:12px">Como cada um votou</h3>${matriz(s)}<div style="margin-top:28px">${resumo(s)}</div>`:`<h3 style="margin-bottom:12px">Pauta publicada</h3><p class="muted">Matérias que a Câmara colocou para esta reunião.</p>`}
   </section><aside>
     ${prox&&prox.id!==s.id?`<div class="card"><p class="muted small" style="margin:0">Próxima reunião</p><h3 style="margin-top:4px"><a href="#sessao-${prox.id}">${dLonga(prox.data)}</a></h3><p class="small muted" style="margin:6px 0 0">${prox.itens.length} matérias na pauta</p><ol>${prox.itens.slice(0,5).map(i=>`<li>${esc(curto(i))} <span class="muted">— ${esc(i.ementa.slice(0,90))}${i.ementa.length>90?'…':''}</span></li>`).join('')}</ol></div>`:''}
-    <div class="card"><h3>Como ler</h3><p class="small" style="margin:8px 0 0">Os votos vêm do painel eletrônico registrado no SAPL. Leituras (“Matéria lida”) não são votadas. Votações divididas aparecem primeiro na tabela.</p></div>
+    <div class="card"><h3>Como ler</h3><p class="small" style="margin:8px 0 0">Os votos vêm do painel eletrônico registrado no SAPL. Matérias “só lidas” não são votadas. Votações divididas aparecem primeiro na tabela. O “português claro” segue frases fixas para cada tipo de assunto, iguais para todos os autores; o texto oficial está sempre ao lado.</p></div>
+    <div class="card dic"><h3>Dicionário do contribuinte</h3><dl>
+      <dt>Requerimento</dt><dd>Pedido formal de um vereador à Prefeitura: uma obra, um conserto ou uma informação.</dd>
+      <dt>Indicação</dt><dd>Sugestão de um vereador ao prefeito. Ele não é obrigado a atender.</dd>
+      <dt>Crédito adicional</dt><dd>Dinheiro colocado no orçamento depois de aprovado. Suplementar reforça uma área; especial cria um gasto novo.</dd>
+      <dt>Veto</dt><dd>O prefeito barra um projeto aprovado. A Câmara pode manter ou derrubar.</dd>
+      <dt>Decreto legislativo</dt><dd>Decisão só da Câmara, sem passar pelo prefeito. Em Arcos, quase sempre é homenagem.</dd>
+      <dt>Lei Orgânica</dt><dd>A “constituição” da cidade.</dd>
+      <dt>Quórum</dt><dd>Número mínimo de votos ou de vereadores presentes para valer.</dd>
+      <dt>Expediente e Ordem do Dia</dt><dd>As duas partes da reunião: a abertura, com leituras e pedidos, e as votações principais.</dd>
+      <dt>Abstenção</dt><dd>O vereador estava lá, mas não votou nem sim nem não.</dd>
+    </dl></div>
   </aside></div>
   <h3 style="margin:36px 0 12px">Pauta completa (${s.itens.length} itens)</h3>${pauta(s)}
   </div>`;
@@ -322,7 +364,7 @@ function filtradas(aut){
 }
 
 function itemHTML(p){
-  return `<li><a href="${esc(p.url)}">${esc(p.tipo)} nº ${esc(p.numero)}/${esc(p.ano)}</a> — ${esc(p.ementa)}
+  return `<li>${POP[p.sigla]?`<span class="pop">${esc(POP[p.sigla])}</span> `:''}<a href="${esc(p.url)}">${esc(p.tipo)} nº ${esc(p.numero)}/${esc(p.ano)}</a> — ${esc(p.ementa)}
   <div class="meta"><span>${fmtD(p.data)}</span><span>${esc(p.autores.join('; ')||'Autor não registrado')}</span>${p.texto?`<a href="${esc(p.texto)}">texto (PDF)</a>`:''}</div>
   <div class="por">Por que está aqui: <a href="#regra">regra ${p.regra}</a>, ${p.palavra.startsWith('tipo')?`pelo tipo oficial (${esc(p.tipo)})`:p.regra===9?'nenhuma das regras anteriores se aplicou':`pela palavra “${esc(p.palavra)}”`}</div></li>`;
 }
@@ -383,7 +425,7 @@ const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 function pedidoHTML(q,chave){
   const quem=q.vereadores.length?q.vereadores.join(', '):q.autores.join('; ');
   const soTexto=chave&&!q.na_ementa.includes(chave);
-  return `<li><b>${fmtD(q.data)}</b> · <a href="${esc(q.url)}">${q.sigla==='IND'?'Indicação':'Requerimento'} ${esc(q.numero)}/${esc(q.ano)}</a> · ${esc(quem)} — ${esc(q.ementa)}<span class="tag">${esc(q.tipo)}</span>${soTexto?'<span class="tag">local citado só no texto</span>':''}${q.reitera?'<span class="tag">o texto diz que reitera pedido anterior</span>':''}${q.texto?` <a class="small" href="${esc(q.texto)}">PDF</a>`:''}</li>`;
+  return `<li><b>${fmtD(q.data)}</b> · <a href="${esc(q.url)}">${q.sigla==='IND'?'Sugestão (indicação)':'Pedido (requerimento)'} ${esc(q.numero)}/${esc(q.ano)}</a> · ${esc(quem)} — ${esc(q.ementa)}<span class="tag">${esc(q.tipo)}</span>${soTexto?'<span class="tag">local citado só no texto</span>':''}${q.reitera?'<span class="tag">o texto diz que reitera pedido anterior</span>':''}${q.texto?` <a class="small" href="${esc(q.texto)}">PDF</a>`:''}</li>`;
 }
 function repHTML(r,P,aberto){
   const anos=r.pedidos.map(i=>fmtD(P[i].data));
@@ -431,6 +473,9 @@ function init(){
   $('#ver').innerHTML='<option value="">Todos</option>'+D.vereadores.map(n=>`<option${n===ver?' selected':''}>${esc(n)}</option>`).join('');
   if(!D.vereadores.includes(ver)) ver='';
   $('#semanas').innerHTML=D.sessoes.map(s=>`<a href="#sessao-${s.id}" data-id="${s.id}" class="${s.realizada?'':'prox'}">${dCurta(s.data)}${s.tipo&&s.tipo!=='Ordinária'?' · '+esc(s.tipo):''}${s.realizada?'':' · próxima'}${R[s.id]?' · vídeo resumido':''}</a>`).join('');
+  const nSess=D.sessoes.filter(x=>x.realizada&&x.data>='2025-01-01').length;
+  if(nSess){CUSTO_SESSAO=despesasAte(Date.now())/nSess;const c=$('#custo-sessao');c.hidden=false;
+    c.innerHTML=`Custo por reunião: <b>${brl.format(CUSTO_SESSAO)}</b> <span>(tudo o que a Câmara pagou desde a posse dividido pelas ${nSess} reuniões realizadas)</span>`;}
   if(LC) $('#lista-topo').innerHTML=LC.lugares.map(l=>`<option value="${esc(l.nome)}">`).join('');
   render();
 }

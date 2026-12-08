@@ -268,5 +268,90 @@
     }
    ]
   }
+ },
+ "200": {
+  "versao": 2,
+  "gerado_em": "2026-12-08",
+  "fonte": "transcrição automática do YouTube",
+  "essencial": {
+   "status": "ok",
+   "titulo": "Câmara cobra abono e consertos",
+   "lide": "Os 9 vereadores aprovaram 4 itens sem voto contra e cobraram do prefeito o abono natalino e reparos em postos e escolas.",
+   "porque_importa": "Os servidores ainda não sabem se recebem abono e cesta natalina, e a última reunião do ano é na próxima semana.",
+   "blocos": [
+    {
+     "rotulo": "O que se discutiu",
+     "itens": [
+      {
+       "texto": "Jaiane e Didier mostraram vídeos de goteiras no posto do Planalto, no Lactário e na Escola Santo Antônio.",
+       "t": "02:59:32"
+      },
+      {
+       "texto": "O presidente da associação de produtores rurais disse que **4 de 9** casas rurais atrasaram; prazo passou para fevereiro.",
+       "t": "01:33:00"
+      },
+      {
+       "texto": "Jaiane pediu, em requerimento (pedido formal à Prefeitura), os gastos com aluguel de veículos do Meio Ambiente.",
+       "t": "00:49:07"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que vem agora",
+     "itens": [
+      {
+       "texto": "Queijinho garantiu **reunião extraordinária** para votar o abono se o projeto do prefeito chegar.",
+       "t": "03:18:05"
+      },
+      {
+       "texto": "Joãozinho vai pedir à Caixa as datas do processo das 42 casas do Minha Casa, Minha Vida.",
+       "t": "03:31:03"
+      }
+     ]
+    }
+   ]
+  },
+  "bolso": {
+   "status": "ok",
+   "titulo": "R$ 20 mil para os Bombeiros",
+   "lide": "A Câmara aprovou por 8 a 0 crédito suplementar (dinheiro a mais no orçamento) de R$ 20 mil para equipamentos dos Bombeiros.",
+   "porque_importa": "O valor sai da emenda impositiva de Didier, que trocou compra de material de consumo por equipamentos permanentes.",
+   "blocos": [
+    {
+     "rotulo": "Em números",
+     "itens": [
+      {
+       "texto": "Jaiane citou receita corrente líquida de **R$ 186,6 milhões** até setembro de 2026, alta de 7,25%.",
+       "t": "03:10:31"
+      },
+      {
+       "texto": "Joãozinho disse que as 42 casas somam **R$ 4,83 milhões** no contrato 213/2025.",
+       "t": "03:28:06"
+      },
+      {
+       "texto": "Joãozinho estimou em cerca de **R$ 1 milhão** a sobra que a Câmara devolverá à Prefeitura.",
+       "t": "03:38:02"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que se discutiu",
+     "itens": [
+      {
+       "texto": "Jaiane criticou gastos com festas e citou **R$ 2,8 milhões** no Festival Gastronômico.",
+       "t": "03:20:01"
+      },
+      {
+       "texto": "Didier questionou gastos com outdoors do prefeito enquanto postos e escolas têm goteiras.",
+       "t": "02:21:34"
+      },
+      {
+       "texto": "Didier disse ter denunciado caminhões menores cobrados como maiores no contrato de aluguel do Meio Ambiente.",
+       "t": "00:51:34"
+      }
+     ]
+    }
+   ]
+  }
  }
 }

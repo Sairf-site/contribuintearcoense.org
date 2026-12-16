@@ -353,5 +353,169 @@
     }
    ]
   }
+ },
+ "203": {
+  "versao": 2,
+  "gerado_em": "2026-12-16",
+  "fonte": "transcrição automática do YouTube",
+  "essencial": {
+   "status": "ok",
+   "titulo": "Orçamento de 2027 aprovado com emendas",
+   "lide": "A Câmara aprovou por 8 a 0 o orçamento de 2027 e as emendas impositivas (verba indicada por vereadores) dos nove vereadores.",
+   "porque_importa": "O orçamento define quanto a Prefeitura pode gastar em 2027; Joãozinho citou previsão de R$ 266 milhões de arrecadação.",
+   "blocos": [
+    {
+     "rotulo": "O que se discutiu",
+     "itens": [
+      {
+       "texto": "Aprovada por 8 a 0 lei de **Didier** que aumenta multas por descarte irregular de lixo.",
+       "t": "01:13:30"
+      },
+      {
+       "texto": "Kátia, Jaiane, Didier, Leslie e Carlos cobraram o **abono** de fim de ano dos servidores.",
+       "t": "04:34:30"
+      },
+      {
+       "texto": "Joãozinho e Leslie relataram falta de **cestas básicas** e cães abandonados no aterro sanitário.",
+       "t": "05:20:30"
+      }
+     ]
+    },
+    {
+     "rotulo": "Sim, mas",
+     "itens": [
+      {
+       "texto": "Em áudio exibido na sessão, o prefeito disse ter pago **R$ 4 milhões** de complemento e dado ganho real.",
+       "t": "04:47:30"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que vem agora",
+     "itens": [
+      {
+       "texto": "Kátia disse que a Secretaria de Saúde enviará em **janeiro** projeto sobre o incentivo dos agentes de saúde.",
+       "t": "04:20:30"
+      },
+      {
+       "texto": "A lei do lixo segue para **sanção**; Didier e Joãozinho pediram mais fiscais de posturas.",
+       "t": "01:28:00"
+      }
+     ]
+    }
+   ]
+  },
+  "bolso": {
+   "status": "ok",
+   "titulo": "Emendas e créditos para 2027",
+   "lide": "Os nove vereadores tiveram aprovadas por 8 a 0 suas emendas impositivas ao orçamento de 2027, com parte destinada à saúde.",
+   "porque_importa": "As emendas obrigam a Prefeitura a pagar entidades e projetos indicados; Genorinho disse que metade foi para a saúde.",
+   "blocos": [
+    {
+     "rotulo": "Em números",
+     "itens": [
+      {
+       "texto": "Maiores emendas à saúde: **R$ 246.400** (Orlando), R$ 227.855 (Joãozinho) e R$ 210.250 (Genorinho).",
+       "t": "03:04:00"
+      },
+      {
+       "texto": "Lido o projeto 35: crédito de **R$ 600 mil** com dinheiro que a Câmara economizou e devolveu.",
+       "t": "00:40:00"
+      },
+      {
+       "texto": "Lido o projeto 36: remaneja **R$ 3.424.600** para a folha; votado na sessão extraordinária.",
+       "t": "00:42:00"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que se discutiu",
+     "itens": [
+      {
+       "texto": "Kátia pediu terço de férias sobre **60 dias** para professores; requerimento aprovado por 8 a 0.",
+       "t": "00:49:30"
+      },
+      {
+       "texto": "Jaiane disse que a Câmara abriu mão de cerca de **R$ 2 milhões** em emendas de bancada.",
+       "t": "01:46:00"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que vem agora",
+     "itens": [
+      {
+       "texto": "Orlando pediu às entidades que cobrem do prefeito a **liberação** das emendas em 2027.",
+       "t": "03:10:00"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "204": {
+  "versao": 2,
+  "gerado_em": "2026-12-16",
+  "fonte": "transcrição automática do YouTube",
+  "essencial": {
+   "status": "ok",
+   "titulo": "Crédito de R$ 3,4 milhões aprovado",
+   "lide": "Em sessão extraordinária, a Câmara aprovou por 8 a 0 crédito suplementar (remanejamento de verba) de R$ 3.424.600 para a folha dos servidores.",
+   "porque_importa": "O dinheiro sai de outras ações do orçamento de 2026, como R$ 410 mil da manutenção do ensino fundamental.",
+   "blocos": [
+    {
+     "rotulo": "Em números",
+     "itens": [
+      {
+       "texto": "Cortes citados: **R$ 410 mil** no ensino fundamental e R$ 304 mil na atenção primária à saúde.",
+       "t": "06:03:00"
+      },
+      {
+       "texto": "**R$ 140 mil** previstos para nova delegacia e Delegacia da Mulher também foram remanejados.",
+       "t": "06:04:00"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que se discutiu",
+     "itens": [
+      {
+       "texto": "Joãozinho votou a favor, mas apontou **falta de planejamento** nos cortes de outras ações.",
+       "t": "06:02:00"
+      }
+     ]
+    }
+   ]
+  },
+  "bolso": {
+   "status": "ok",
+   "titulo": "R$ 3,4 milhões remanejados para salários",
+   "lide": "A Câmara autorizou o prefeito a mover R$ 3.424.600 de outras despesas de 2026 para pagar a folha dos servidores.",
+   "porque_importa": "Joãozinho disse que faltam 17 dias no ano e que o remanejamento evita atraso no pagamento dos servidores.",
+   "blocos": [
+    {
+     "rotulo": "Em números",
+     "itens": [
+      {
+       "texto": "Mais de **R$ 1,36 milhão** vai para folha e cumprimento de sentenças judiciais.",
+       "t": "06:04:00"
+      },
+      {
+       "texto": "Saem **R$ 410 mil** do ensino fundamental e R$ 304 mil da atenção primária à saúde.",
+       "t": "06:03:00"
+      }
+     ]
+    },
+    {
+     "rotulo": "O que se discutiu",
+     "itens": [
+      {
+       "texto": "Joãozinho criticou reduzir ações previstas no orçamento sem executá-las ao longo do ano.",
+       "t": "06:05:00"
+      }
+     ]
+    }
+   ]
+  }
  }
 }

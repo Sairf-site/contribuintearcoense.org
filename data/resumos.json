@@ -461,18 +461,18 @@
    "status": "ok",
    "titulo": "Crédito de R$ 3,4 milhões aprovado",
    "lide": "Em sessão extraordinária, a Câmara aprovou por 8 a 0 crédito suplementar (remanejamento de verba) de R$ 3.424.600 para a folha dos servidores.",
-   "porque_importa": "O dinheiro sai de outras ações do orçamento de 2026, como R$ 410 mil da manutenção do ensino fundamental.",
+   "porque_importa": "A maior fonte é R$ 1,37 milhão reservado para sentenças judiciais; também saem R$ 140 mil da obra da nova delegacia.",
    "blocos": [
     {
      "rotulo": "Em números",
      "itens": [
       {
-       "texto": "Cortes citados: **R$ 410 mil** no ensino fundamental e R$ 304 mil na atenção primária à saúde.",
-       "t": "06:03:00"
+       "texto": "Maior fonte: **R$ 1.368.300** que estavam reservados para pagar sentenças judiciais em 2026.",
+       "t": ""
       },
       {
-       "texto": "**R$ 140 mil** previstos para nova delegacia e Delegacia da Mulher também foram remanejados.",
-       "t": "06:04:00"
+       "texto": "Saem também **R$ 595 mil** do programa de alimentação do servidor e R$ 140 mil da obra da delegacia.",
+       "t": ""
       }
      ]
     },
@@ -482,6 +482,10 @@
       {
        "texto": "Joãozinho votou a favor, mas apontou **falta de planejamento** nos cortes de outras ações.",
        "t": "06:02:00"
+      },
+      {
+       "texto": "Na tribuna, Joãozinho citou cortes no ensino e na saúde; no projeto, essas linhas são de pessoal e indenizações.",
+       "t": "06:03:00"
       }
      ]
     }
@@ -497,12 +501,12 @@
      "rotulo": "Em números",
      "itens": [
       {
-       "texto": "Mais de **R$ 1,36 milhão** vai para folha e cumprimento de sentenças judiciais.",
-       "t": "06:04:00"
+       "texto": "Saem **R$ 1.368.300** de sentenças judiciais e R$ 595 mil da alimentação do servidor.",
+       "t": ""
       },
       {
-       "texto": "Saem **R$ 410 mil** do ensino fundamental e R$ 304 mil da atenção primária à saúde.",
-       "t": "06:03:00"
+       "texto": "A obra da nova delegacia e da Delegacia da Mulher perde **R$ 140 mil**.",
+       "t": ""
       }
      ]
     },
@@ -512,6 +516,10 @@
       {
        "texto": "Joãozinho criticou reduzir ações previstas no orçamento sem executá-las ao longo do ano.",
        "t": "06:05:00"
+      },
+      {
+       "texto": "Na tribuna, Joãozinho citou cortes no ensino e na saúde; no projeto, essas linhas são de pessoal e indenizações.",
+       "t": "06:03:00"
       }
      ]
     }
